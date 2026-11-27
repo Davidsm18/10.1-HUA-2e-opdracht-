@@ -3,6 +3,20 @@
 import L from 'leaflet'
 import { ROUTE, KAART_GRENZEN } from '@/data/route'
 
+// Bekend probleem in Leaflet: na het opruimen van een kaart kan de canvas-tekenaar nog één keer
+// proberen te tekenen (‘Cannot read properties of undefined (reading 'save')’). Dan niets doen.
+if (!L.Canvas.prototype._veiligGemaakt) {
+  const tekenOpnieuw = L.Canvas.prototype._redraw
+  L.Canvas.prototype._redraw = function (...args) {
+    if (!this._ctx || !this._map) {
+      this._redrawRequest = null
+      return undefined
+    }
+    return tekenOpnieuw.apply(this, args)
+  }
+  L.Canvas.prototype._veiligGemaakt = true
+}
+
 let geojsonBelofte = null
 
 export function laadBasiskaart() {

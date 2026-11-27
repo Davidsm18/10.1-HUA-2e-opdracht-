@@ -243,23 +243,30 @@ watch(
 </script>
 
 <template>
-  <section class="kaartpaneel paneel" :aria-label="lang.t('kaart.label')">
-    <div ref="kaartEl" class="kaartpaneel__kaart"></div>
-    <div class="kaartpaneel__knoppen">
+  <section class="kaartpaneel paneel" aria-labelledby="kaart-titel">
+    <header class="paneelkop paneelkop--kaart">
+      <div>
+        <h2 id="kaart-titel" class="paneelkop__naam">{{ lang.t('kaart.titel') }}</h2>
+        <p class="paneelkop__sub">{{ lang.t('kaart.tikRoute') }}</p>
+      </div>
       <button type="button" class="kaartknop kaartknop--tekst kaartknop--groot" :aria-pressed="ui.kaartGroot" @click="wisselGroot">
         <span aria-hidden="true">{{ ui.kaartGroot ? '⤡' : '⤢' }}</span> {{ ui.kaartGroot ? lang.t('kaart.verklein') : lang.t('kaart.vergroot') }}
       </button>
-      <div class="kaartknop-groep">
-        <button type="button" class="kaartknop" :aria-label="lang.t('kaart.inzoomen')" @click="kaart?.zoomIn()">+</button>
-        <button type="button" class="kaartknop" :aria-label="lang.t('kaart.uitzoomen')" @click="kaart?.zoomOut()">−</button>
+    </header>
+    <div class="kaartpaneel__vlak">
+      <div ref="kaartEl" class="kaartpaneel__kaart" role="region" :aria-label="lang.t('kaart.label')"></div>
+      <div class="kaartpaneel__knoppen">
+        <div class="kaartknop-groep">
+          <button type="button" class="kaartknop" :aria-label="lang.t('kaart.inzoomen')" @click="kaart?.zoomIn()">+</button>
+          <button type="button" class="kaartknop" :aria-label="lang.t('kaart.uitzoomen')" @click="kaart?.zoomOut()">−</button>
+        </div>
+      </div>
+      <div class="kaartpaneel__onder">
+        <button type="button" class="kaartknop kaartknop--tekst" @click="heleRoute">{{ lang.t('kaart.heleRoute') }}</button>
+        <button type="button" class="kaartknop kaartknop--tekst" :aria-pressed="volgen" @click="wisselVolgen">
+          {{ volgen ? lang.t('kaart.volgUit') : lang.t('kaart.volg') }}
+        </button>
       </div>
     </div>
-    <div class="kaartpaneel__onder">
-      <button type="button" class="kaartknop kaartknop--tekst" @click="heleRoute">{{ lang.t('kaart.heleRoute') }}</button>
-      <button type="button" class="kaartknop kaartknop--tekst" :aria-pressed="volgen" @click="wisselVolgen">
-        {{ volgen ? lang.t('kaart.volgUit') : lang.t('kaart.volg') }}
-      </button>
-    </div>
-    <p class="kaartpaneel__hint">{{ lang.t('kaart.tikRoute') }}</p>
   </section>
 </template>

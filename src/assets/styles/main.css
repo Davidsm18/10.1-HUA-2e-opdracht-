@@ -17,7 +17,7 @@
   --grijs-rand: #e1e1e1;
   --font: akzidenz-grotesk-next, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --kop-hoogte: 92px;
-  --ruimte: clamp(16px, 1.8vw, 36px); /* lucht tussen header, app en footer */
+  --ruimte: clamp(28px, 3.2vw, 64px); /* lucht onder de header en boven de footer */
   --radius: 6px;
 
   /* namen die de overgenomen 6.1-stijlen (header, footer, CMS) gebruiken */
@@ -366,7 +366,7 @@ img {
 
 .hoofdinhoud {
   padding-top: calc(var(--kop-hoogte) + var(--ruimte));
-  padding-bottom: var(--ruimte);
+  padding-bottom: calc(var(--ruimte) * 1.5);
 }
 
 /* ============================ DE VAARTOCHT ============================ */
@@ -383,8 +383,8 @@ img {
   padding: var(--gat);
   margin: 0 var(--ruimte);
   border-radius: 10px;
-  height: calc(100vh - var(--kop-hoogte) - 2 * var(--ruimte));
-  height: calc(100dvh - var(--kop-hoogte) - 2 * var(--ruimte));
+  height: calc(100vh - var(--kop-hoogte) - 1.5 * var(--ruimte));
+  height: calc(100dvh - var(--kop-hoogte) - 1.5 * var(--ruimte));
   min-height: 520px;
   background: var(--grijs);
   color: var(--tekst);
@@ -418,7 +418,7 @@ img {
 .vaartocht__zij {
   grid-area: zij;
   display: grid;
-  grid-template-rows: minmax(0, 0.95fr) minmax(0, 1.15fr);
+  grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--gat);
   min-height: 0;
   min-width: 0;
@@ -477,46 +477,82 @@ img {
   box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.5);
 }
 
-.film__chips {
-  position: absolute;
-  top: 0.8em;
-  left: 0.8em;
-  right: 0.8em;
+/* ---------- titelbalken boven de film en de kaart ---------- */
+.paneelkop {
+  flex: none;
   display: flex;
-  gap: 0.5em;
   align-items: center;
-  pointer-events: none;
-  z-index: 2;
+  justify-content: space-between;
+  gap: 0.8em;
+  min-width: 0;
 }
 
-.film__jaar {
-  background: var(--hua-rood);
-  color: #fff;
+.paneelkop--film {
+  padding: 0.5em 0.9em;
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.paneelkop--kaart {
+  padding: 0.5em 0.6em 0.5em 0.9em;
+  border-bottom: 1px solid var(--grijs-rand);
+  background: #fff;
+}
+
+.paneelkop__app {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  min-width: 0;
+}
+
+.paneelkop__app img {
+  flex: none;
+  width: 2.4em;
+  height: 2.4em;
+}
+
+.paneelkop__naam {
+  margin: 0;
+  font-size: 1.15em;
   font-weight: 800;
-  padding: 0.2em 0.6em;
-  border-radius: 3px;
-  letter-spacing: 0.05em;
+  line-height: 1.15;
+  color: var(--hua-groen-donker);
 }
 
-.film__nu {
-  display: inline-flex;
+.paneelkop__sub {
+  margin: 0;
+  font-size: 0.8em;
+  color: var(--tekst-zacht);
+}
+
+.paneelkop__nu {
+  display: flex;
   align-items: center;
   gap: 0.5em;
   min-width: 0;
-  background: rgba(0, 0, 0, 0.66);
-  color: #fff;
-  padding: 0.25em 0.9em 0.25em 0.3em;
-  border-radius: 999px;
+  margin: 0;
+  font-weight: 700;
 }
 
-.film__nu-titel {
-  font-weight: 700;
+.paneelkop__jaar {
+  flex: none;
+  padding: 0.15em 0.55em;
+  border-radius: 3px;
+  background: var(--hua-rood);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.paneelkop__titel {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.film__nu-code,
+.paneelkop__code,
 .infopaneel__code {
   flex: none;
   display: grid;
@@ -528,33 +564,23 @@ img {
   border: 2px solid #fff;
 }
 
-.film__nu-code {
+.paneelkop__code {
   width: 2em;
   height: 2em;
   font-size: 0.85em;
+  border-color: var(--hua-groen);
 }
 
-.film__nu-code.is-plek,
+.paneelkop__code.is-plek,
 .infopaneel__code.is-plek {
   background: #fff;
   color: var(--hua-groen-donker);
   border-color: var(--hua-groen);
 }
 
-.film__nu-code.is-start,
+.paneelkop__code.is-start,
 .infopaneel__code.is-start {
   background: var(--hua-groen-donker);
-}
-
-.film__bron {
-  position: absolute;
-  right: 0.9em;
-  bottom: 0.6em;
-  margin: 0;
-  font-size: 0.68em;
-  color: rgba(255, 255, 255, 0.78);
-  pointer-events: none;
-  text-shadow: 0 1px 2px #000;
 }
 
 .film__pijl {
@@ -713,9 +739,7 @@ img {
 }
 
 .vaartocht.is-kaart-groot .film__pijl,
-.vaartocht.is-kaart-groot .film__bron,
-.vaartocht.is-kaart-groot .film__pauze,
-.vaartocht.is-kaart-groot .film__nu-titel {
+.vaartocht.is-kaart-groot .film__pauze {
   display: none;
 }
 
@@ -829,12 +853,24 @@ img {
 }
 
 .halte--plek .halte__knop {
-  width: 2.05em;
-  height: 2.05em;
-  font-size: 0.75em;
+  width: 1.8em;
+  height: 1.8em;
+  font-size: 0.7em;
+  border-width: 2px;
   background: #fff;
   color: var(--hua-groen-donker);
   border-color: var(--hua-groen);
+}
+
+/* smalle balk (telefoon): plekken als kleine stipjes zonder tekst */
+.routebalk.is-smal .halte--plek .halte__knop {
+  width: 1.15em;
+  height: 1.15em;
+  font-size: 0;
+}
+
+.routebalk.heeft-tweede-rij {
+  padding-bottom: 4em;
 }
 
 .halte--start .halte__knop {
@@ -865,6 +901,10 @@ img {
   pointer-events: none;
 }
 
+.halte__naam--rij2 {
+  top: 2.75em;
+}
+
 .halte.is-actief .halte__naam {
   color: var(--hua-rood);
 }
@@ -874,6 +914,17 @@ img {
 }
 
 /* ---------- kaart ---------- */
+.kaartpaneel {
+  display: flex;
+  flex-direction: column;
+}
+
+.kaartpaneel__vlak {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
 .kaartpaneel__kaart {
   position: absolute;
   inset: 0;
@@ -917,7 +968,7 @@ img {
 .vaartocht.is-kaart-groot .kaartpaneel__onder {
   left: auto;
   right: 0.6em;
-  top: 7em;
+  top: 3.9em;
   bottom: auto;
   flex-direction: column;
   align-items: flex-end;
@@ -959,18 +1010,9 @@ img {
   border-color: var(--hua-groen-donker);
 }
 
-.kaartpaneel__hint {
-  position: absolute;
-  left: 0.6em;
-  top: 0.6em;
-  z-index: 800;
-  max-width: 55%;
-  margin: 0;
-  padding: 0.3em 0.6em;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.92);
-  font-size: 0.75em;
-  pointer-events: none;
+.paneelkop--kaart .kaartknop {
+  flex: none;
+  box-shadow: none;
 }
 
 .kaartpaneel .leaflet-control-attribution {
@@ -1290,29 +1332,10 @@ img {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-.bediening__titel {
-  display: flex;
-  align-items: center;
-  gap: 0.7em;
+.bediening__bron {
+  margin: 0;
   min-width: 0;
-}
-
-.bediening__titel img {
-  width: 2.5em;
-  height: 2.5em;
-  flex: none;
-}
-
-.bediening__naam {
-  margin: 0;
-  font-size: 1.15em;
-  font-weight: 800;
-  color: var(--hua-groen-donker);
-}
-
-.bediening__sub {
-  margin: 0;
-  font-size: 0.8em;
+  font-size: 0.78em;
   color: var(--tekst-zacht);
 }
 
@@ -2260,8 +2283,13 @@ img {
 }
 
 @media (max-width: 600px) {
-  .bediening__titel {
+  .bediening__bron,
+  .paneelkop__sub {
     display: none;
+  }
+
+  .paneelkop--film {
+    flex-wrap: wrap;
   }
 
   .bknop {
@@ -2281,10 +2309,6 @@ img {
     height: 4.2em;
   }
 
-  .film__nu-titel {
-    max-width: 50vw;
-  }
-
   .routebalk {
     padding-left: 1.6em;
     padding-right: 1.6em;
@@ -2293,14 +2317,6 @@ img {
   .routebalk__haltes {
     left: 1.6em;
     right: 1.6em;
-  }
-
-  .halte__naam {
-    display: none;
-  }
-
-  .halte.is-actief .halte__naam {
-    display: block;
   }
 
   .popup__venster {

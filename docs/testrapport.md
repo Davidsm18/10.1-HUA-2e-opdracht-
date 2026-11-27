@@ -56,6 +56,14 @@
 | 31 | Ruimte rond header en footer | Header met gelijke ruimte boven/onder, lucht tussen header, app en footer | ✅ |
 | 32 | CMS: ‘Zet de stip op de plek van de boot’ | Stip verplaatst, moment in de film direct uitgerekend | ✅ |
 
+### Derde ronde
+
+| # | Test | Verwacht | Resultaat |
+| --- | --- | --- | --- |
+| 33 | Namen onder de routebalk | Geen tekst over elkaar | ❌ naam van een actieve plek (‘middeleeuwse werven en werfkelders’) liep over ‘Gaardbrug’ → opgelost: alleen bruggen krijgen een naam, die bij te weinig ruimte naar een tweede regel gaat; plekken worden op een smalle balk kleine stipjes ✅ (laptop, telefoon, digibord) |
+| 34 | Titels | Titel van de app en ‘nu in beeld’ bóven de film, titel en uitleg bóven de kaart, geen tekst in film en kaart | ✅ |
+| 35 | Ruimte | Meer lucht onder de header en boven de footer | ✅ |
+
 ## 3. Checklist ‘Testen’ (uit de module)
 
 | Punt | Status |

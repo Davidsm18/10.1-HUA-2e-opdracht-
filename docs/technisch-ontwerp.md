@@ -127,6 +127,8 @@ sequenceDiagram
 
 ## 7. Interactie
 
+- **Indeling:** boven de film een titelbalk (titel van de app + ‘1929 · nu in beeld’), boven de kaart een titelbalk met uitleg en de knop *Kaart groot*.
+  In de film en de kaart zelf staat geen tekst, alleen de bediening (pijlen, zoomen).
 - **Film:** speelt vanzelf en herhaalt; er zijn geen afspeelknoppen. **Tikken op de film** pauzeert (met de melding ‘Gepauzeerd – tik op de film om verder
   te varen’) en laat weer verder varen; dit is nodig voor WCAG 2.2.2. **Vegen:** vooruit of terug varen (hele breedte = 45 s). **Pijlen:** vorige/volgende plek.
 - **Routebalk:** haltes aantikken of over de lijn slepen; toetsenbord: pijltjes, PageUp/PageDown, Home/End.

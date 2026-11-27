@@ -9,7 +9,7 @@ import { useUiStore } from '@/stores/ui'
 import { useGeluid } from '@/composables/useGeluid'
 import { tekst, mmss } from '@/composables/useBeeld'
 
-const props = defineProps({ punt: { type: Object, default: null } })
+defineProps({ punt: { type: Object, default: null } })
 
 const speler = useSpelerStore()
 const content = useContentStore()
@@ -28,8 +28,6 @@ const vorigePunt = computed(() => {
   return lijst[lijst.length - 1] || null
 })
 const volgendePunt = computed(() => content.opTijd.find((p) => p.tSpring > speler.tijd + 0.5) || null)
-
-const titelNu = computed(() => (props.punt ? tekst(props.punt.titel, lang.current) : ''))
 
 onMounted(() => {
   speler.koppel(videoEl.value)
@@ -185,16 +183,6 @@ function toets(e) {
       ></video>
 
       <div class="film__kader" aria-hidden="true"></div>
-
-      <div class="film__chips">
-        <span class="film__jaar">1929</span>
-        <span v-if="punt" class="film__nu">
-          <span class="film__nu-code" :class="`is-${punt.type}`">{{ punt.code }}</span>
-          <span class="film__nu-titel">{{ titelNu }}</span>
-        </span>
-      </div>
-
-      <p class="film__bron">{{ lang.t('video.bron') }}</p>
 
       <button
         v-if="vorigePunt"

@@ -1,7 +1,7 @@
 <script setup>
 // 'Mini-map' onder de film: de hele vaart als lijn met haltes (bruggen en plekken).
 // De boot laat zien waar je bent. Tik op een halte om erheen te varen, of sleep over de lijn.
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useSpelerStore } from '@/stores/speler'
 import { useContentStore } from '@/stores/content'
 import { useLangStore } from '@/stores/lang'
@@ -17,9 +17,13 @@ const geluid = useGeluid()
 
 const spoorEl = ref(null)
 const sleep = ref(null)
+const breedte = ref(0)
+const letter = ref(16)
+let waarnemer = null
 
 const duur = computed(() => speler.duur || content.instellingen.ijkpunten?.at(-1)?.t || 183)
-const pct = (t) => `${Math.max(0, Math.min(100, (t / duur.value) * 100))}%`
+const fractie = (t) => Math.max(0, Math.min(1, t / duur.value))
+const pct = (t) => `${fractie(t) * 100}%`
 
 const haltes = computed(() => content.opTijd)
 
@@ -29,6 +33,42 @@ function korteNaam(p) {
     .replace(/^(De|The)\s+/i, '')
     .replace(/\s+en het stadhuis$|\s+and the city hall$/i, '')
 }
+
+// Namen onder de lijn: alleen bij bruggen en de start. Raken twee namen elkaar, dan gaat de
+// tweede naar een tweede regel; past hij daar ook niet, dan blijft alleen het rondje over.
+const meetContext = typeof document !== 'undefined' ? document.createElement('canvas').getContext('2d') : null
+function tekstBreedte(t) {
+  if (!meetContext) return t.length * letter.value * 0.55
+  meetContext.font = `700 ${letter.value * 0.78}px Helvetica, Arial, sans-serif`
+  return meetContext.measureText(t).width
+}
+
+const labelRij = computed(() => {
+  const rijen = [-Infinity, -Infinity]
+  const uit = {}
+  if (!breedte.value) return uit
+  for (const p of haltes.value) {
+    if (p.type === 'plek') continue
+    const w = tekstBreedte(korteNaam(p)) + 10
+    const x = fractie(p.tAankomst) * breedte.value
+    const links = p.type === 'start' ? x - w * 0.12 : x - w / 2
+    const rij = rijen.findIndex((rechts) => links > rechts + 6)
+    uit[p.id] = rij
+    if (rij >= 0) rijen[rij] = links + w
+  }
+  return uit
+})
+const heeftTweedeRij = computed(() => Object.values(labelRij.value).includes(1))
+const isSmal = computed(() => breedte.value > 0 && breedte.value < 520)
+
+onMounted(() => {
+  waarnemer = new ResizeObserver(([e]) => {
+    breedte.value = e.contentRect.width
+    letter.value = parseFloat(getComputedStyle(spoorEl.value).fontSize) || 16
+  })
+  waarnemer.observe(spoorEl.value)
+})
+onBeforeUnmount(() => waarnemer?.disconnect())
 
 function naar(p) {
   geluid.ontgrendel()
@@ -78,7 +118,7 @@ function toets(e) {
 </script>
 
 <template>
-  <div class="routebalk">
+  <div class="routebalk" :class="{ 'heeft-tweede-rij': heeftTweedeRij, 'is-smal': isSmal }">
     <div class="routebalk__tijden" aria-hidden="true">
       <span>{{ mmss(speler.tijd) }}</span>
       <span>{{ mmss(duur) }}</span>
@@ -124,7 +164,12 @@ function toets(e) {
         <button type="button" class="halte__knop" :aria-label="`${lang.t('app.vaarNaar')} ${p.code} – ${tekst(p.titel, lang.current)}`" @click="naar(p)">
           <span class="halte__code">{{ p.code }}</span>
         </button>
-        <span v-if="p.type !== 'plek' || p.id === punt?.id" class="halte__naam" aria-hidden="true">{{ korteNaam(p) }}</span>
+        <span
+          v-if="p.type !== 'plek' && labelRij[p.id] >= 0"
+          class="halte__naam"
+          :class="{ 'halte__naam--rij2': labelRij[p.id] === 1 }"
+          aria-hidden="true"
+        >{{ korteNaam(p) }}</span>
       </li>
     </ol>
   </div>

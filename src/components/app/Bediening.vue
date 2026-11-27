@@ -53,13 +53,7 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', opFullscr
 
 <template>
   <div class="bediening" role="toolbar" :aria-label="lang.t('app.titel')">
-    <div class="bediening__titel">
-      <img src="/img/Logo_ingeklapt.png" alt="" width="44" height="44" />
-      <div>
-        <p class="bediening__naam">{{ lang.t('app.titel') }}</p>
-        <p class="bediening__sub">{{ lang.t('app.ondertitel') }}</p>
-      </div>
-    </div>
+    <p class="bediening__bron">{{ lang.t('video.bron') }}</p>
 
     <div class="bediening__knoppen">
       <button type="button" class="bknop" :aria-pressed="geluid.aan.value" @click="geluidWissel">

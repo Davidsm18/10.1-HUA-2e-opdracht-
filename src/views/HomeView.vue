@@ -116,9 +116,21 @@ useInactief(
     tabindex="-1"
     @pointerdown.capture="eersteAanraking"
   >
-    <h1 class="sr-only">{{ lang.t('app.titel') }} – {{ lang.t('app.ondertitel') }}</h1>
-
     <div class="vaartocht__film">
+      <header class="paneelkop paneelkop--film">
+        <div class="paneelkop__app">
+          <img src="/img/Logo_ingeklapt.png" alt="" width="40" height="40" />
+          <div>
+            <h1 class="paneelkop__naam">{{ lang.t('app.titel') }}</h1>
+            <p class="paneelkop__sub">{{ lang.t('app.ondertitel') }}</p>
+          </div>
+        </div>
+        <p v-if="huidigPunt" class="paneelkop__nu">
+          <span class="paneelkop__jaar">1929</span>
+          <span class="paneelkop__code" :class="`is-${huidigPunt.type}`" aria-hidden="true">{{ huidigPunt.code }}</span>
+          <span class="paneelkop__titel">{{ tekst(huidigPunt.titel, lang.current) }}</span>
+        </p>
+      </header>
       <VideoSpeler :punt="huidigPunt" />
       <RouteBalk :punt="huidigPunt" />
     </div>

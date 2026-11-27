@@ -62,6 +62,7 @@ export const translations = {
       boot: 'Jouw boot',
     },
     kaart: {
+      titel: 'Kaart van de vaarroute',
       label: 'Kaart van de Oudegracht met de vaarroute',
       heleRoute: 'Hele route',
       volg: 'Volg de boot',
@@ -196,6 +197,7 @@ export const translations = {
       boot: 'Your boat',
     },
     kaart: {
+      titel: 'Map of the boat trip',
       label: 'Map of the Oudegracht with the route',
       heleRoute: 'Whole route',
       volg: 'Follow the boat',
