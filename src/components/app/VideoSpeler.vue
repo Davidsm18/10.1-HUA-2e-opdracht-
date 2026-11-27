@@ -84,15 +84,11 @@ function naar(p) {
   speler.vaarNaar(p.tSpring)
 }
 
+// Tikken op de film pauzeert of laat verder varen (nodig voor toegankelijkheid: bewegend
+// beeld moet te pauzeren zijn). Er zijn verder geen afspeelknoppen: de film loopt vanzelf door.
 function wissel() {
   geluid.ontgrendel()
   speler.wissel()
-}
-
-function opnieuw() {
-  geluid.ontgrendel()
-  speler.zoek(0)
-  speler.speel()
 }
 
 function drukIn(e) {
@@ -170,6 +166,7 @@ function toets(e) {
         class="film__video"
         :src="bron"
         muted
+        loop
         playsinline
         preload="auto"
         disablepictureinpicture
@@ -220,14 +217,17 @@ function toets(e) {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg>
       </button>
 
-      <button
-        v-if="!speler.speelt && !speler.isEinde && speler.status === 'klaar' && !speler.vaart && !sleep?.bewogen && !ui.wachtstand"
-        type="button"
-        class="film__speel"
-        :aria-label="lang.t('video.afspelen')"
-        @click="wissel"
+      <p
+        v-if="!speler.speelt && speler.status === 'klaar' && !speler.vaart && !sleep && !ui.wachtstand && !ui.lightbox && !ui.introOpen"
+        class="film__pauze"
+        role="status"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+        {{ lang.t('video.gepauzeerd') }}
+      </p>
+
+      <button v-if="ui.kaartGroot" type="button" class="film__terug" @click="ui.kaartGroot = false">
+        <span>⤡ {{ lang.t('video.terugNaarFilm') }}</span>
       </button>
 
       <div v-if="sleep?.bewogen" class="film__sleep" aria-hidden="true">
@@ -249,11 +249,6 @@ function toets(e) {
         <span>{{ lang.t('video.foutUitleg') }}</span>
       </div>
 
-      <div v-if="speler.isEinde && !ui.wachtstand" class="film__einde">
-        <p class="film__einde-titel">{{ lang.t('video.einde') }}</p>
-        <p>{{ lang.t('video.eindeTekst') }}</p>
-        <button type="button" class="knop knop--rood knop--groot" @click="opnieuw">↺ {{ lang.t('video.opnieuw') }}</button>
-      </div>
     </div>
   </div>
 </template>

@@ -8,7 +8,8 @@
 | 0:15 | Scherm aanraken → uitleg-pop-up, NL/EN wisselen | ‘Een bezoeker krijgt eerst een korte uitleg, in het Nederlands of Engels.’ |
 | 0:30 | Start → film speelt, boot vaart op de kaart, routebalk | ‘De kaart loopt live mee met de film uit 1929. Onderin zie je de hele route.’ |
 | 0:50 | Gaardbrug: infopaneel, kijkvraag, geluid (klokken) | ‘Bij elke brug verschijnt informatie uit het archief, met een kijkvraag voor kinderen en een geluid.’ |
-| 1:05 | Punt 3 aantikken op de kaart → film spoelt vooruit | ‘Je kunt ook naar een plek varen: tik erop en de film vaart vooruit of terug.’ |
+| 1:05 | Punt 3 aantikken op de kaart → film spoelt vooruit, boot komt op de hotspot uit | ‘Je kunt ook naar een plek varen: tik erop en de film vaart vooruit of terug.’ |
+| 1:15 | ‘Kaart groot’ → hele route, film klein in de hoek → ‘Kaart klein’ | ‘De kaart kun je ook groot bekijken, de film loopt gewoon door.’ |
 | 1:20 | Oude tekening van de Kalisbrug groot openen | ‘Oude foto’s en tekeningen kun je groot bekijken, met maker en catalogusnummer.’ |
 | 1:35 | Vegen over de film, pijlen, colofon | ‘Vegen over de film of de pijlen gebruiken. Hier staat de colofon.’ |
 | 1:50 | CMS: inloggen, dashboard | ‘Medewerkers beheren alles in het CMS.’ |

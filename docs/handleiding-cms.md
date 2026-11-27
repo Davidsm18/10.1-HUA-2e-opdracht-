@@ -12,8 +12,8 @@
 
 Een *punt* is een brug of plek langs de Oudegracht. In de app verschijnt het punt als de boot er in de film langs vaart.
 
+- De lijst staat in de volgorde van de vaart, met per punt wanneer de boot er in de film is.
 - **Zichtbaar / Verborgen** – vinkje: tijdelijk uit de app halen zonder te verwijderen.
-- **▲ ▼** – volgorde in de lijst.
 - **Bewerk** – alles van het punt aanpassen.
 - **Verwijder** – vraagt eerst of je het zeker weet.
 
@@ -22,23 +22,25 @@ Een *punt* is een brug of plek langs de Oudegracht. In de app verschijnt het pun
 1. **Algemeen** – de code (zoals *2* of *2a*) staat in het rondje op de kaart. *Brug* = groot rondje, *plek* = klein rondje.
 2. **Teksten** – klik op *Nederlands* of *English*. Schrijf kort en duidelijk (de app is voor families). Een lege regel maakt een nieuwe alinea.
    De **kijkvraag** is een kleine opdracht voor kinderen, bijvoorbeeld ‘Zie je de mensen op de brug?’.
-3. **Moment in de film** – speel de film af of gebruik de knoppen (−5 s … +5 s). Op het goede moment klik je bij het veld op **⟵ Huidige tijd**.
-   - *Start* en *Eind*: wanneer de informatie in beeld is.
-   - *Varen naar*: waar de film naartoe gaat als een bezoeker het punt aantikt (kies een moment net vóór de plek, dan ‘vaart’ de bezoeker er nog even naartoe).
-4. **Plek op de kaart** – tik op de kaart of sleep de rode stip. Of klik op *Zet op de plek van de boot bij ‘Varen naar’*.
-5. **Afbeeldingen uit het archief**
+3. **Plek op de kaart** – tik op de kaart of sleep de rode stip. **De plek bepaalt alles:** de app rekent zelf uit wanneer de boot daar in de film is,
+   wanneer de informatie verschijnt en waar bezoekers naartoe varen als ze het punt aantikken.
+   - Makkelijk: spoel de film ernaast naar het goede moment (knoppen −5 s … +5 s) en klik op **Zet de stip op de plek van de boot**.
+   - Onder de kaart zie je bijvoorbeeld: *De boot is hier op 1:12 in de film. De informatie verschijnt 3 seconden eerder.* Met **Bekijk** controleer je dat in de film.
+   - **Informatie eerder tonen (seconden)**: leeg laten = standaard (brug 10 s, plek 3 s). Een brug zie je al van ver aankomen, dus daar mag het eerder.
+4. **Afbeeldingen uit het archief**
    - Zoek de afbeelding op hetutrechtsarchief.nl, kopieer de link (bijvoorbeeld `https://hetutrechtsarchief.nl/beeld/…`), plak hem en klik **Ophalen**.
      Foto, maker, catalogusnummer en beschrijving worden automatisch ingevuld.
    - Of upload een eigen foto met **Foto kiezen…**.
    - Pas het **bijschrift** aan: kort en duidelijk, in het Nederlands en het Engels.
    - Met ▲ ▼ verander je de volgorde; de eerste afbeelding staat vooraan.
-6. **Geluid** – kies een geluid en klik **▶ Laat horen**.
-7. Klik onderaan op **Opslaan**. De wijziging is meteen te zien in de app.
+5. **Geluid** – kies een geluid en klik **▶ Laat horen**.
+6. Klik onderaan op **Opslaan**. De wijziging is meteen te zien in de app.
 
 ## Boot gelijk met film
 
 Vaart de boot op de kaart net vóór of achter de film aan? Speel de film af tot de boot precies onder een brug door vaart, en klik bij die brug op
 **⟵ Huidige tijd**. Controleer op de kaart ernaast of de boot nu goed loopt en klik op **Opslaan**.
+Omdat de hotspots hun moment uit hun plek halen, schuiven de momenten van alle punten automatisch mee.
 
 ## Instellingen
 

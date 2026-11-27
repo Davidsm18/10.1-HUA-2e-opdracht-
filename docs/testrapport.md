@@ -43,6 +43,19 @@
 | 23 | Console | Geen foutmeldingen | ✅ (na fix: kaart/video gaven fouten bij wegnavigeren) |
 | 24 | Build (`npm run build`) | Zonder fouten | ✅ |
 
+### Tweede ronde (na eigen review van de app)
+
+| # | Test | Verwacht | Resultaat |
+| --- | --- | --- | --- |
+| 25 | Elke hotspot op de kaart aantikken (alle 9) | Boot komt óp de hotspot uit | ❌ eerste versie: boot stopte 30–45 m (70–100 px) vóór de hotspot, en 1b stond achter de boot → opgelost: het moment in de film volgt nu uit de plek van de hotspot; boot nu 12–19 px van het midden (rondje is 23 px) ✅ |
+| 26 | Naderen van een brug | ‘Je vaart naar …’ tot de boot er is, daarna ‘Je vaart nu langs …’ | ✅ |
+| 27 | Einde van de film | Film begint vanzelf opnieuw (182 s → 1,7 s, blijft spelen) | ✅ |
+| 28 | Tikken op de film | Pauze met melding ‘Gepauzeerd – tik op de film om verder te varen’; nog een tik = verder | ✅ |
+| 29 | Bedieningsbalk | Geen afspeelknop en geen tweede taalknop meer (taal via header; bij volledig scherm wel in de balk) | ✅ |
+| 30 | Kaart groot | Hele route in beeld, film klein in de hoek, terug via ‘Kaart klein’ of de kleine film | ✅ (na fix: Start-hotspot viel eerst net onder de rand) |
+| 31 | Ruimte rond header en footer | Header met gelijke ruimte boven/onder, lucht tussen header, app en footer | ✅ |
+| 32 | CMS: ‘Zet de stip op de plek van de boot’ | Stip verplaatst, moment in de film direct uitgerekend | ✅ |
+
 ## 3. Checklist ‘Testen’ (uit de module)
 
 | Punt | Status |

@@ -73,7 +73,11 @@ onMounted(() => {
   if (marker) kaart.setView(marker.getLatLng(), 18)
 })
 
-onBeforeUnmount(() => kaart?.remove())
+onBeforeUnmount(() => {
+  kaart?.stop()
+  kaart?.remove()
+  kaart = null
+})
 
 watch(() => [props.lat, props.lng, props.code], tekenMarker)
 watch(() => props.anderePunten, tekenAnderen, { deep: true })

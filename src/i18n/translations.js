@@ -40,9 +40,12 @@ export const translations = {
       aangekomen: 'Je bent bij',
       terugNaarNu: 'Nu in de film',
       eerder: 'Net gepasseerd',
+      opWegNaar: 'Je vaart naar',
     },
     video: {
       laden: 'De film wordt geladen…',
+      gepauzeerd: 'Gepauzeerd – tik op de film om verder te varen',
+      terugNaarFilm: 'Terug naar de film',
       fout: 'De film kan niet worden geladen.',
       foutUitleg: 'Controleer of het filmbestand in het CMS goed is ingesteld.',
       afspelen: 'Film afspelen',
@@ -67,6 +70,8 @@ export const translations = {
       uitzoomen: 'Uitzoomen',
       tikRoute: 'Tik op de route of een punt om erheen te varen.',
       laden: 'Kaart laden…',
+      vergroot: 'Kaart groot',
+      verklein: 'Kaart klein',
     },
     knoppen: {
       afspelen: 'Afspelen',
@@ -169,9 +174,12 @@ export const translations = {
       aangekomen: 'You have arrived at',
       terugNaarNu: 'Now in the film',
       eerder: 'Just passed',
+      opWegNaar: 'Sailing towards',
     },
     video: {
       laden: 'Loading the film…',
+      gepauzeerd: 'Paused – tap the film to sail on',
+      terugNaarFilm: 'Back to the film',
       fout: 'The film could not be loaded.',
       foutUitleg: 'Please check that the film file is set correctly in the CMS.',
       afspelen: 'Play film',
@@ -196,6 +204,8 @@ export const translations = {
       uitzoomen: 'Zoom out',
       tikRoute: 'Tap the route or a point to sail there.',
       laden: 'Loading map…',
+      vergroot: 'Enlarge map',
+      verklein: 'Smaller map',
     },
     knoppen: {
       afspelen: 'Play',

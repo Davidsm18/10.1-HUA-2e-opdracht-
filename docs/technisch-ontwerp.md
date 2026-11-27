@@ -83,9 +83,8 @@ flowchart LR
 | `type` | text | `brug`, `plek` of `start` |
 | `actief` | bool | Zichtbaar in de app |
 | `titel`, `tekst`, `kijkvraag` | jsonb | `{ "nl": "…", "en": "…" }` |
-| `lat`, `lng` | float | Plek op de kaart |
-| `t_start`, `t_eind` | real | Tijdvak in de film waarin het punt actief is (seconden) |
-| `t_spring` | real | Moment waar de film naartoe vaart bij aantikken |
+| `lat`, `lng` | float | Plek op de kaart. **Bepaalt ook het moment in de film** (zie §6) |
+| `voorloop` | real | Informatie zoveel seconden vóór aankomst van de boot tonen (leeg = standaard: brug 10 s, plek 3 s) |
 | `geluid` | text | Geluid bij aankomst (klokken, meeuwen, handbel…) |
 | `afbeeldingen` | jsonb | Lijst `{ uuid \| url, bijschrift {nl,en}, maker, catalogusnummer, beschrijving, link }` |
 
@@ -100,8 +99,14 @@ flowchart LR
    Deze tijden zijn bepaald door de film beeld voor beeld te bekijken en de bruggen te vergelijken met archieffoto’s.
 3. Elk ijkpunt wordt geprojecteerd op de route (afstand in meters). Tussen twee ijkpunten wordt lineair geïnterpoleerd: *tijd → afstand → positie + rijrichting*.
 4. De filmtijd wordt elke frame (requestAnimationFrame) uitgelezen; kaart, routebalk en infopaneel reageren daarop via de Pinia-store.
-5. Omgekeerd: tikt een bezoeker op de route, dan wordt de plek geprojecteerd op de route en omgerekend naar een filmtijd.
-6. **Varen naar:** de film wordt in ±1 seconde met een easing-animatie naar het doel gespoeld (`fastSeek` waar mogelijk), de boot vaart mee, daarna speelt de film verder.
+5. **Hotspots volgen uit hun plek.** Elke hotspot wordt op de route geprojecteerd en omgerekend naar het moment waarop de boot er is (`tAankomst`).
+   De informatie verschijnt `voorloop` seconden eerder (`tVanaf`); het actieve punt is het laatste punt waarvan `tVanaf` is bereikt. In het infopaneel staat
+   ‘Je vaart naar …’ zolang de boot er nog niet is en ‘Je vaart nu langs …’ als hij er is. Zo kunnen kaart, film en informatie nooit uit elkaar lopen.
+   *(Eerste versie gebruikte vaste tijdvakken per punt; bij het testen bleek de boot dan 30–45 m vóór de aangetikte hotspot te stoppen. Nu 12–19 px, dus óp de hotspot.)*
+6. Omgekeerd: tikt een bezoeker op de route, dan wordt de plek geprojecteerd op de route en omgerekend naar een filmtijd.
+7. **Varen naar:** tik op een hotspot → de film spoelt in ±1 seconde met een easing-animatie naar `tAankomst` − 3 s (brug) of − 1 s (plek) (`fastSeek` waar
+   mogelijk), de boot vaart mee en komt op de hotspot uit, daarna speelt de film verder.
+8. De film speelt vanzelf en staat op **herhalen** (`loop`); aan het eind begint de vaart opnieuw.
 
 ```mermaid
 sequenceDiagram
@@ -122,9 +127,12 @@ sequenceDiagram
 
 ## 7. Interactie
 
-- **Tikken op de film:** afspelen/pauzeren. **Vegen:** vooruit of terug varen (hele breedte = 45 s). **Pijlen:** vorige/volgende plek.
+- **Film:** speelt vanzelf en herhaalt; er zijn geen afspeelknoppen. **Tikken op de film** pauzeert (met de melding ‘Gepauzeerd – tik op de film om verder
+  te varen’) en laat weer verder varen; dit is nodig voor WCAG 2.2.2. **Vegen:** vooruit of terug varen (hele breedte = 45 s). **Pijlen:** vorige/volgende plek.
 - **Routebalk:** haltes aantikken of over de lijn slepen; toetsenbord: pijltjes, PageUp/PageDown, Home/End.
-- **Kaart:** punten en route aantikken; knijpen/slepen om te zoomen en schuiven; knoppen *Hele route* en *Volg de boot*.
+- **Kaart:** punten en route aantikken; knijpen/slepen om te zoomen en schuiven; knoppen *Hele route* en *Volg de boot*. **Kaart groot:** de kaart vult de
+  hele app (hele route in beeld, verder uit te zoomen) en de film staat klein in de hoek; tik op de kleine film of op *Kaart klein* om terug te gaan.
+- **Taal:** via de header (bij volledig scherm, als de header niet zichtbaar is, staat de taalknop in de bedieningsbalk).
 - **Infopaneel:** blijft 15 s op dezelfde plek staan als iemand erin leest of tikt (met knop *Nu in de film*).
 - **Fotoviewer:** de film pauzeert even; vegen of pijlen voor de volgende foto.
 - **Digibord (`?kiosk=1`):** wachtstand met spelende film; eerste aanraking opent de uitleg; na een instelbare tijd zonder aanraking (standaard 90 s) terug naar
@@ -147,7 +155,7 @@ sequenceDiagram
 | 1.4.3 Contrast | HUA-rood #d72f19 op wit 4,9:1, groen #247065 op wit 5,9:1, tekst #333 |
 | 1.4.4 / 1.4.10 Tekst vergroten, reflow | Relatieve eenheden, layout schuift onder elkaar op smalle schermen |
 | 2.1.1 Toetsenbord | Alles met toetsenbord bedienbaar, zichtbare focus, focus blijft in pop-ups (Escape sluit) |
-| 2.2.2 Pauzeren | Film en geluid zijn te pauzeren/uit te zetten |
+| 2.2.2 Pauzeren | De film start vanzelf maar is te pauzeren door erop te tikken (of spatiebalk); geluid is uit te zetten |
 | 2.3 / 2.3.3 Beweging | `prefers-reduced-motion`: geen animaties en geen ‘varen’-animatie |
 | 2.4.1 Blokken overslaan | Skiplink ‘Direct naar de vaartocht’ |
 | 2.5.5 / 2.5.8 Doelgrootte | Knoppen ≥ 44 px (op het digibord groter) |

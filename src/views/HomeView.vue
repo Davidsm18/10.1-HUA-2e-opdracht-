@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import VideoSpeler from '@/components/app/VideoSpeler.vue'
 import RouteBalk from '@/components/app/RouteBalk.vue'
 import KaartPaneel from '@/components/app/KaartPaneel.vue'
@@ -51,11 +51,11 @@ watch(
   (moet) => (moet ? geluid.startSfeer() : geluid.stopSfeer()),
 )
 
-// In de wachtstand begint de film na afloop gewoon opnieuw.
+// De film staat op 'loop'; mocht een browser toch stoppen aan het eind, dan begint hij opnieuw.
 watch(
   () => speler.isEinde,
   (einde) => {
-    if (einde && ui.wachtstand) {
+    if (einde) {
       speler.zoek(0)
       speler.speel()
     }
@@ -64,20 +64,30 @@ watch(
 
 onMounted(async () => {
   await content.laad()
+  // De film speelt altijd vanzelf (zonder geluid van de film zelf) en begint na afloop opnieuw.
+  speler.speel()
   if (ui.kiosk) {
-    // Digibord: de film speelt vanzelf (zonder geluid) zodat het scherm ook van een afstand uitnodigt.
+    // Digibord: wachtstand die van een afstand uitnodigt.
     ui.wachtstand = true
-    speler.speel()
   } else if (!ui.introGezien()) {
+    ui.introNieuweStart = true
     ui.introOpen = true
   }
+  window.addEventListener('keydown', toets)
 })
+
+onBeforeUnmount(() => window.removeEventListener('keydown', toets))
+
+// Escape sluit de grote kaart (pop-ups regelen hun eigen Escape).
+function toets(e) {
+  if (e.key === 'Escape' && ui.kaartGroot && !ui.introOpen && !ui.colofonOpen && !ui.lightbox) ui.kaartGroot = false
+}
 
 function eersteAanraking() {
   if (!ui.wachtstand) return
   ui.wachtstand = false
   geluid.ontgrendel()
-  ui.introVanWachtstand = true
+  ui.introNieuweStart = true
   ui.introOpen = true
 }
 
@@ -101,7 +111,7 @@ useInactief(
     id="vaartocht"
     ref="vaartochtEl"
     class="vaartocht"
-    :class="{ 'is-kiosk': ui.kiosk, 'is-wachtstand': ui.wachtstand, 'is-volledig': ui.volledigScherm }"
+    :class="{ 'is-kiosk': ui.kiosk, 'is-wachtstand': ui.wachtstand, 'is-volledig': ui.volledigScherm, 'is-kaart-groot': ui.kaartGroot }"
     :aria-label="lang.t('app.titel')"
     tabindex="-1"
     @pointerdown.capture="eersteAanraking"

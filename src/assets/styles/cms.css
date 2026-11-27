@@ -406,28 +406,6 @@
   border: 2px solid var(--hua-groen);
 }
 
-.cms-volgorde {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.cms-volgorde button {
-  width: 2rem;
-  height: 1.5rem;
-  padding: 0;
-  border: 1px solid #b5b5b5;
-  border-radius: 3px;
-  background: #fff;
-  cursor: pointer;
-  font-size: 0.8rem;
-}
-
-.cms-volgorde button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
 .cms-bevestig {
   display: flex;
   flex-wrap: wrap;

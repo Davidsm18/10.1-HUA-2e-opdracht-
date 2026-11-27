@@ -1,13 +1,13 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter, onBeforeRouteLeave } from 'vue-router'
-import { useContentStore } from '@/stores/content'
+import { useContentStore, STANDAARD_VOORLOOP } from '@/stores/content'
 import CmsVideo from '@/components/cms/CmsVideo.vue'
 import CmsKaartKiezer from '@/components/cms/CmsKaartKiezer.vue'
 import CmsAfbeeldingen from '@/components/cms/CmsAfbeeldingen.vue'
 import { GELUIDEN, useGeluid } from '@/composables/useGeluid'
 import { mmss } from '@/composables/useBeeld'
-import { maakTijdlijn, positieOpTijd } from '@/composables/useRouteWiskunde'
+import { positieOpTijd } from '@/composables/useRouteWiskunde'
 
 const props = defineProps({ id: { type: String, default: null } })
 
@@ -26,9 +26,7 @@ const leeg = () => ({
   kijkvraag: { nl: '', en: '' },
   lat: null,
   lng: null,
-  tStart: 0,
-  tEind: 10,
-  tSpring: 0,
+  voorloop: null,
   geluid: 'geen',
   afbeeldingen: [],
 })
@@ -86,21 +84,21 @@ onBeforeRouteLeave(() => {
   return window.confirm('Je hebt wijzigingen die nog niet zijn opgeslagen. Weet je zeker dat je deze pagina wilt verlaten?')
 })
 
-const anderePunten = computed(() => content.gesorteerd.filter((p) => p.id !== punt.value.id))
+const anderePunten = computed(() => content.alleOpRoute.filter((p) => p.id !== punt.value.id))
 const videoUrl = computed(() => content.instellingen.videoUrl)
-
-function gebruikTijd(veld) {
-  punt.value[veld] = Math.round(huidigeTijd.value * 10) / 10
-}
-
-function bekijk(veld) {
-  videoRef.value?.zoek(punt.value[veld])
-}
+const heeftPlek = computed(() => Number.isFinite(punt.value.lat) && Number.isFinite(punt.value.lng))
+// Uitgerekend uit de plek op de kaart: wanneer is de boot hier, en wanneer verschijnt de informatie?
+const berekend = computed(() => (heeftPlek.value ? content.berekenTijden(punt.value) : null))
+const standaardVoorloop = computed(() => STANDAARD_VOORLOOP[punt.value.type] ?? 3)
 
 function zetOpBoot() {
-  const pos = positieOpTijd(maakTijdlijn(content.instellingen.ijkpunten), Number(punt.value.tSpring) || 0)
+  const pos = positieOpTijd(content.tijdlijn, huidigeTijd.value)
   punt.value.lat = rond(pos.lat)
   punt.value.lng = rond(pos.lng)
+}
+
+function bekijk(t) {
+  videoRef.value?.zoek(t)
 }
 
 function testGeluid() {
@@ -118,13 +116,9 @@ function valideer() {
   else if (content.punten.some((x) => x.id !== p.id && String(x.code).trim().toLowerCase() === code.toLowerCase()))
     f.code = 'Deze code wordt al gebruikt door een ander punt.'
   if (!p.titel.nl.trim()) f.titelNl = 'Vul een Nederlandse titel in.'
-  const s = Number(p.tStart)
-  const e = Number(p.tEind)
-  const sp = Number(p.tSpring)
-  if (!Number.isFinite(s) || s < 0) f.tStart = 'Vul een geldig startmoment in (seconden).'
-  if (!Number.isFinite(e) || e <= s) f.tEind = 'Het eindmoment moet na het startmoment liggen.'
-  if (!Number.isFinite(sp) || sp < 0) f.tSpring = 'Vul een geldig moment in (seconden).'
   if (!Number.isFinite(p.lat) || !Number.isFinite(p.lng)) f.plek = 'Kies de plek van dit punt op de kaart.'
+  if (p.voorloop !== null && p.voorloop !== '' && (!Number.isFinite(Number(p.voorloop)) || p.voorloop < 0 || p.voorloop > 60))
+    f.voorloop = 'Kies een getal tussen 0 en 60 seconden, of laat het veld leeg.'
   fouten.value = f
   return Object.keys(f).length === 0
 }
@@ -138,13 +132,8 @@ async function opslaan() {
     return
   }
   bezig.value = true
-  const p = {
-    ...punt.value,
-    code: punt.value.code.trim(),
-    tStart: Number(punt.value.tStart),
-    tEind: Number(punt.value.tEind),
-    tSpring: Number(punt.value.tSpring),
-  }
+  const leegVeld = punt.value.voorloop === null || punt.value.voorloop === ''
+  const p = { ...punt.value, code: punt.value.code.trim(), voorloop: leegVeld ? null : Number(punt.value.voorloop) }
   const r = await content.puntOpslaan(p)
   bezig.value = false
   if (!r.success) {
@@ -247,57 +236,67 @@ function annuleren() {
       </div>
     </section>
 
-    <!-- 3. Moment in de film -->
+    <!-- 3. Plek en moment -->
     <section class="cms-panel">
-      <h2 class="cms-panel__title">3. Moment in de film</h2>
+      <h2 class="cms-panel__title">3. Plek op de kaart</h2>
       <p class="cms-panel__uitleg">
-        Zoek in de film het moment op en klik op ‘Huidige tijd’. <strong>Start</strong> en <strong>eind</strong> bepalen wanneer de
-        informatie in beeld is. <strong>Varen naar</strong> is het moment waar de film naartoe gaat als een bezoeker het punt aantikt.
+        Zet de rode stip op de plek van het punt: tik op de kaart of sleep de stip. De app rekent zelf uit wanneer de boot daar in de
+        film is. Bezoekers die het punt aantikken, varen er precies naartoe. Handig: spoel de film naar het goede moment en klik op
+        <strong>Zet de stip op de plek van de boot</strong>.
       </p>
-      <CmsVideo ref="videoRef" :src="videoUrl" @tijd="huidigeTijd = $event" />
-      <div class="cms-tijdrij">
-        <div v-for="veld in [
-          { key: 'tStart', label: 'Start (seconden) *' },
-          { key: 'tEind', label: 'Eind (seconden) *' },
-          { key: 'tSpring', label: 'Varen naar (seconden) *' },
-        ]" :key="veld.key" class="cms-field">
-          <label :for="veld.key">{{ veld.label }}</label>
-          <div class="cms-tijdveld">
-            <input :id="veld.key" v-model.number="punt[veld.key]" type="number" min="0" step="0.1" :aria-invalid="fouten[veld.key] ? 'true' : 'false'" />
-            <span>{{ mmss(punt[veld.key]) }}</span>
+      <div class="cms-grid">
+        <div>
+          <CmsKaartKiezer v-model:lat="punt.lat" v-model:lng="punt.lng" :code="punt.code" :andere-punten="anderePunten" />
+          <p v-if="fouten.plek" class="cms-foutje" role="alert">{{ fouten.plek }}</p>
+        </div>
+        <div>
+          <CmsVideo ref="videoRef" :src="videoUrl" @tijd="huidigeTijd = $event" />
+          <div class="cms-btn-row" style="margin-top: 0.6rem">
+            <button type="button" class="cms-btn cms-btn--secondary cms-btn--klein" @click="zetOpBoot">
+              📍 Zet de stip op de plek van de boot ({{ mmss(huidigeTijd) }})
+            </button>
           </div>
-          <div class="cms-btn-row">
-            <button type="button" class="cms-btn cms-btn--secondary cms-btn--klein" @click="gebruikTijd(veld.key)">⟵ Huidige tijd ({{ mmss(huidigeTijd) }})</button>
-            <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(veld.key)">Bekijk</button>
-          </div>
-          <span v-if="fouten[veld.key]" class="cms-foutje">{{ fouten[veld.key] }}</span>
         </div>
       </div>
-    </section>
 
-    <!-- 4. Plek op de kaart -->
-    <section class="cms-panel">
-      <h2 class="cms-panel__title">4. Plek op de kaart</h2>
-      <p class="cms-panel__uitleg">Tik op de kaart om de plek te kiezen of sleep de rode stip. De grijze rondjes zijn de andere punten.</p>
-      <CmsKaartKiezer v-model:lat="punt.lat" v-model:lng="punt.lng" :code="punt.code" :andere-punten="anderePunten" />
-      <div class="cms-btn-row" style="margin-top: 0.8rem">
-        <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="zetOpBoot">Zet op de plek van de boot bij ‘Varen naar’</button>
-        <span class="cms-hulp" v-if="Number.isFinite(punt.lat)">Gekozen: {{ punt.lat }}, {{ punt.lng }}</span>
+      <div v-if="berekend" class="cms-alert cms-alert--info" style="margin-top: 1rem">
+        De boot is hier op <strong>{{ mmss(berekend.tAankomst) }}</strong> in de film. De informatie verschijnt
+        <strong>{{ berekend.voorloopGebruikt }} seconden</strong> eerder, vanaf <strong>{{ mmss(berekend.tVanaf) }}</strong>.
+        <div class="cms-btn-row" style="margin-top: 0.5rem">
+          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tVanaf)">▶ Bekijk vanaf {{ mmss(berekend.tVanaf) }}</button>
+          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tAankomst)">▶ Bekijk aankomst ({{ mmss(berekend.tAankomst) }})</button>
+        </div>
       </div>
-      <p v-if="fouten.plek" class="cms-foutje" role="alert">{{ fouten.plek }}</p>
+
+      <div class="cms-field" style="max-width: 360px; margin-top: 1rem">
+        <label for="voorloop">Informatie eerder tonen (seconden)</label>
+        <input
+          id="voorloop"
+          v-model.number="punt.voorloop"
+          type="number"
+          min="0"
+          max="60"
+          step="1"
+          :placeholder="`${standaardVoorloop} (standaard)`"
+          :aria-invalid="fouten.voorloop ? 'true' : 'false'"
+          aria-describedby="voorloop-hulp"
+        />
+        <span id="voorloop-hulp" class="cms-hulp">Leeg laten = standaard ({{ standaardVoorloop }} s). Een brug zie je in de film al van ver aankomen, dus daar mag de informatie eerder verschijnen.</span>
+        <span v-if="fouten.voorloop" class="cms-foutje">{{ fouten.voorloop }}</span>
+      </div>
     </section>
 
-    <!-- 5. Afbeeldingen -->
+    <!-- 4. Afbeeldingen -->
     <section class="cms-panel">
-      <h2 class="cms-panel__title">5. Afbeeldingen uit het archief</h2>
+      <h2 class="cms-panel__title">4. Afbeeldingen uit het archief</h2>
       <p class="cms-panel__uitleg">Deze foto’s en tekeningen verschijnen bij dit punt. De eerste afbeelding komt vooraan.</p>
       <CmsAfbeeldingen v-model="punt.afbeeldingen" />
     </section>
 
-    <!-- 6. Geluid -->
+    <!-- 5. Geluid -->
     <section class="cms-panel">
-      <h2 class="cms-panel__title">6. Geluid</h2>
-      <p class="cms-panel__uitleg">Dit geluid klinkt kort als de boot bij dit punt komt (geen muziek).</p>
+      <h2 class="cms-panel__title">5. Geluid</h2>
+      <p class="cms-panel__uitleg">Dit geluid klinkt kort als de informatie van dit punt verschijnt (geen muziek).</p>
       <div class="cms-btn-row">
         <div class="cms-field" style="margin: 0; min-width: 280px">
           <label for="geluid">Geluid bij dit punt</label>

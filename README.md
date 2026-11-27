@@ -11,10 +11,10 @@ een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van He
 
 | Eis of wens uit de opdracht | Hoe het is opgelost |
 | --- | --- |
-| Video in beeld, informatie bij punten langs de gracht | Film links, infopaneel rechts verandert vanzelf per brug/plek |
-| Interactieve kaart naast de video die live meeloopt | Eigen kaart (OpenStreetMap-data in HUA-stijl); boot vaart mee, gevaren stuk kleurt rood, kaart volgt de boot |
-| Info op basis van waar je vaart | Per punt een tijdvak in de film; tekst, kijkvraag en archiefbeelden wisselen automatisch |
-| Punten op de kaart aanklikken om erheen te ‘varen’ (vooruit of terug) | Tik op een punt of op de route: de film spoelt zichtbaar vooruit/terug, de boot vaart mee |
+| Video in beeld, informatie bij punten langs de gracht | Film links (speelt vanzelf en herhaalt), infopaneel rechts verandert vanzelf per brug/plek |
+| Interactieve kaart naast de video die live meeloopt | Eigen kaart (OpenStreetMap-data in HUA-stijl); boot vaart mee, gevaren stuk kleurt rood, kaart volgt de boot; knop ‘Kaart groot’ |
+| Info op basis van waar je vaart | De plek van elke hotspot bepaalt wanneer de informatie verschijnt (‘Je vaart naar …’ / ‘Je vaart nu langs …’) |
+| Punten op de kaart aanklikken om erheen te ‘varen’ (vooruit of terug) | Tik op een hotspot of op de route: de film spoelt zichtbaar vooruit/terug en de boot komt precies op de hotspot uit |
 | Groot digibord met touch, geen hover | Grote knoppen, vegen over de film, pijlen aan de zijkant, geen mouseover nodig |
 | Doelgroep families | Korte teksten, kijkvragen voor kinderen, geluiden, foto's groot te bekijken |
 | Logo HUA + knop met colofon | Logo in header en bedieningsbalk; knop ‘Over deze app’ |

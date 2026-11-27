@@ -61,7 +61,11 @@ onMounted(async () => {
   werkBootBij()
 })
 
-onBeforeUnmount(() => kaart?.remove())
+onBeforeUnmount(() => {
+  kaart?.stop()
+  kaart?.remove()
+  kaart = null
+})
 
 watch(huidigeTijd, werkBootBij)
 watch(ijkpunten, () => {

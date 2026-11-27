@@ -53,6 +53,14 @@ const alineas = computed(() =>
     .filter(Boolean),
 )
 const kijkvraag = computed(() => tekst(getoond.value?.kijkvraag, lang.current))
+// 'Op weg naar' zolang de boot er nog niet is, 'Je vaart nu langs' als hij er is.
+const label = computed(() => {
+  if (looptAchter.value) return lang.t('app.eerder')
+  const p = getoond.value
+  if (p && p.type !== 'start' && Number.isFinite(p.tAankomst) && speler.tijd < p.tAankomst - 1.5) return lang.t('app.opWegNaar')
+  return lang.t('app.nu')
+})
+
 const soort = computed(() => {
   if (getoond.value?.type === 'brug') return lang.t('app.brug')
   if (getoond.value?.type === 'start') return lang.t('app.start')
@@ -90,7 +98,7 @@ defineExpose({ terugNaarNu })
         <header class="infopaneel__kop">
           <span class="infopaneel__code" :class="`is-${getoond.type}`" aria-hidden="true">{{ getoond.code }}</span>
           <div>
-            <p class="infopaneel__label">{{ looptAchter ? lang.t('app.eerder') : lang.t('app.nu') }} · {{ soort }}</p>
+            <p class="infopaneel__label">{{ label }} · {{ soort }}</p>
             <h2 id="info-titel" class="infopaneel__titel">{{ titel }}</h2>
           </div>
         </header>

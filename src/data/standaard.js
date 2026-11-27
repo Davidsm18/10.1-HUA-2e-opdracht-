@@ -2,9 +2,9 @@
 // (Het Utrechts Archief, Ellen Blom). Afbeeldingen worden rechtstreeks van de beeldbank van
 // Het Utrechts Archief geladen (IIIF). Alles is aan te passen via het CMS.
 //
-// Tijden (in seconden) horen bij de film 'Een vaart door de Utrechtsche grachten' (Polygoon, 1929):
-//   tStart / tEind = wanneer het punt in beeld is (info verschijnt)
-//   tSpring        = waar de film naartoe 'vaart' als je het punt aantikt
+// De PLEK van een punt op de kaart bepaalt alles: de app rekent uit wanneer de boot in de film
+// (Polygoon, 1929) bij die plek is. De informatie verschijnt 'voorloop' seconden eerder, en wie het
+// punt aantikt, vaart er precies naartoe. Zo lopen kaart en film altijd gelijk.
 
 const HUA = 'https://hetutrechtsarchief.nl/beeld/'
 
@@ -26,9 +26,7 @@ export const standaardPunten = [
     },
     lat: 52.088402,
     lng: 5.121454,
-    tStart: 0,
-    tEind: 30,
-    tSpring: 0,
+    voorloop: 0,
     geluid: 'water',
     afbeeldingen: [],
   },
@@ -49,9 +47,7 @@ export const standaardPunten = [
     },
     lat: 52.089204,
     lng: 5.121169,
-    tStart: 30,
-    tEind: 58,
-    tSpring: 40,
+    voorloop: 10,
     geluid: 'klokken',
     afbeeldingen: [
       {
@@ -93,11 +89,9 @@ export const standaardPunten = [
       nl: 'Zie je de deuren en bogen in de muur onder de straat? Daar zitten de werfkelders!',
       en: 'Can you see the doors and arches in the wall below the street? Those are the wharf cellars!',
     },
-    lat: 52.0894,
-    lng: 5.12099,
-    tStart: 58,
-    tEind: 68,
-    tSpring: 60,
+    lat: 52.089383,
+    lng: 5.120978,
+    voorloop: 3,
     geluid: 'werf',
     afbeeldingen: [
       {
@@ -128,11 +122,9 @@ export const standaardPunten = [
       nl: 'Wat zou jij bestellen in café De Postillon?',
       en: 'What would you order at café De Postillon?',
     },
-    lat: 52.089217,
-    lng: 5.120968,
-    tStart: 68,
-    tEind: 76,
-    tSpring: 68,
+    lat: 52.089561,
+    lng: 5.120851,
+    voorloop: 3,
     geluid: 'cafe',
     afbeeldingen: [
       {
@@ -163,11 +155,9 @@ export const standaardPunten = [
       nl: 'Zoek op de foto’s de enorme ijspegels. Brrr!',
       en: 'Find the enormous icicles in the photos. Brrr!',
     },
-    lat: 52.089819,
-    lng: 5.120765,
-    tStart: 76,
-    tEind: 90,
-    tSpring: 76,
+    lat: 52.089916,
+    lng: 5.120798,
+    voorloop: 5,
     geluid: 'markt',
     afbeeldingen: [
       {
@@ -244,9 +234,7 @@ export const standaardPunten = [
     },
     lat: 52.0904,
     lng: 5.120395,
-    tStart: 90,
-    tEind: 108,
-    tSpring: 90,
+    voorloop: 10,
     geluid: 'paard',
     afbeeldingen: [
       {
@@ -321,11 +309,9 @@ export const standaardPunten = [
       nl: 'Hier werd vroeger vis verkocht. Welke vis zou jij kopen?',
       en: 'Fish used to be sold here. Which fish would you buy?',
     },
-    lat: 52.0908,
-    lng: 5.12032,
-    tStart: 108,
-    tEind: 115,
-    tSpring: 108,
+    lat: 52.090656,
+    lng: 5.12041,
+    voorloop: 3,
     geluid: 'meeuwen',
     afbeeldingen: [
       {
@@ -358,9 +344,7 @@ export const standaardPunten = [
     },
     lat: 52.090969,
     lng: 5.120205,
-    tStart: 115,
-    tEind: 137,
-    tSpring: 115,
+    voorloop: 10,
     geluid: 'handbel',
     afbeeldingen: [
       {
@@ -413,11 +397,9 @@ export const standaardPunten = [
       nl: 'Zie je hoeveel mensen er op de brug staan? Daarna vaar je een donkere tunnel in!',
       en: 'Can you see how many people are standing on the bridge? Then you sail into a dark tunnel!',
     },
-    lat: 52.0915,
-    lng: 5.1197,
-    tStart: 137,
-    tEind: 183,
-    tSpring: 137,
+    lat: 52.091385,
+    lng: 5.119897,
+    voorloop: 12,
     geluid: 'tunnel',
     afbeeldingen: [
       {

@@ -1,7 +1,7 @@
 <script setup>
 // Interactieve kaart die live met de film meeloopt: de boot vaart over de route,
 // het gevaren stuk kleurt rood. Tik op een punt of op de route om erheen te varen.
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import L from 'leaflet'
 import { useSpelerStore } from '@/stores/speler'
 import { useContentStore } from '@/stores/content'
@@ -123,7 +123,8 @@ function werkBootBij() {
 
 function heleRoute() {
   volgen.value = false
-  kaart?.fitBounds(routeGrenzen(), { padding: [24, 24], animate: true })
+  const marge = ui.kaartGroot ? { paddingTopLeft: [60, 70], paddingBottomRight: [60, 90] } : { padding: [24, 24] }
+  kaart?.fitBounds(routeGrenzen(), { ...marge, animate: true })
 }
 
 function startVolgen() {
@@ -137,6 +138,39 @@ function wisselVolgen() {
   if (volgen.value) volgen.value = false
   else startVolgen()
 }
+
+function wisselGroot() {
+  geluid.ontgrendel()
+  geluid.tik()
+  ui.kaartGroot = !ui.kaartGroot
+}
+
+// Kaart groot: hele route in beeld en verder uit kunnen zoomen. Kaart klein: weer de boot volgen.
+// De nieuwe weergave wordt pas ingesteld als het paneel echt van grootte is veranderd (zie ResizeObserver).
+let naGrootteWissel = null
+function pasWeergaveAan() {
+  if (!kaart || !naGrootteWissel) return
+  const groot = naGrootteWissel === 'groot'
+  naGrootteWissel = null
+  if (groot) {
+    volgen.value = false
+    kaart.setMinZoom(14.75)
+    heleRoute()
+  } else {
+    kaart.setMinZoom(15.5)
+    startVolgen()
+  }
+}
+
+watch(
+  () => ui.kaartGroot,
+  async (groot) => {
+    naGrootteWissel = groot ? 'groot' : 'klein'
+    await nextTick()
+    // Vangnet: als de ResizeObserver om wat voor reden niet afgaat.
+    setTimeout(pasWeergaveAan, 400)
+  },
+)
 
 onMounted(() => {
   const { kaart: k } = maakKaart(kaartEl.value)
@@ -172,12 +206,21 @@ onMounted(() => {
     volgen.value = false
   })
 
-  waarnemer = new ResizeObserver(() => kaart?.invalidateSize())
+  let resizeTimer = 0
+  waarnemer = new ResizeObserver(() => {
+    kaart?.invalidateSize({ pan: false })
+    clearTimeout(resizeTimer)
+    resizeTimer = setTimeout(pasWeergaveAan, 60)
+  })
   waarnemer.observe(kaartEl.value)
 })
 
 onBeforeUnmount(() => {
   waarnemer?.disconnect()
+  volgen.value = false
+  naGrootteWissel = null
+  // Eerst lopende schuif-animaties stoppen, anders tekent Leaflet nog na op een opgeruimde kaart.
+  kaart?.stop()
   kaart?.remove()
   kaart = null
 })
@@ -203,8 +246,15 @@ watch(
   <section class="kaartpaneel paneel" :aria-label="lang.t('kaart.label')">
     <div ref="kaartEl" class="kaartpaneel__kaart"></div>
     <div class="kaartpaneel__knoppen">
-      <button type="button" class="kaartknop" :aria-label="lang.t('kaart.inzoomen')" @click="kaart?.zoomIn()">+</button>
-      <button type="button" class="kaartknop" :aria-label="lang.t('kaart.uitzoomen')" @click="kaart?.zoomOut()">−</button>
+      <button type="button" class="kaartknop kaartknop--tekst kaartknop--groot" :aria-pressed="ui.kaartGroot" @click="wisselGroot">
+        <span aria-hidden="true">{{ ui.kaartGroot ? '⤡' : '⤢' }}</span> {{ ui.kaartGroot ? lang.t('kaart.verklein') : lang.t('kaart.vergroot') }}
+      </button>
+      <div class="kaartknop-groep">
+        <button type="button" class="kaartknop" :aria-label="lang.t('kaart.inzoomen')" @click="kaart?.zoomIn()">+</button>
+        <button type="button" class="kaartknop" :aria-label="lang.t('kaart.uitzoomen')" @click="kaart?.zoomOut()">−</button>
+      </div>
+    </div>
+    <div class="kaartpaneel__onder">
       <button type="button" class="kaartknop kaartknop--tekst" @click="heleRoute">{{ lang.t('kaart.heleRoute') }}</button>
       <button type="button" class="kaartknop kaartknop--tekst" :aria-pressed="volgen" @click="wisselVolgen">
         {{ volgen ? lang.t('kaart.volgUit') : lang.t('kaart.volg') }}

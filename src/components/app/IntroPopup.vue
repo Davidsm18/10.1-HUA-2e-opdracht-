@@ -18,12 +18,12 @@ const venster = ref(null)
 
 function sluit() {
   ui.introOpen = false
-  ui.introVanWachtstand = false
+  ui.introNieuweStart = false
   ui.markeerIntroGezien()
 }
 
 function start() {
-  const nieuweBezoeker = ui.introVanWachtstand
+  const nieuweBezoeker = ui.introNieuweStart
   geluid.ontgrendel()
   sluit()
   if (speler.isEinde || nieuweBezoeker) speler.zoek(0)

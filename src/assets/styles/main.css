@@ -16,7 +16,8 @@
   --grijs: #f6f6f6;
   --grijs-rand: #e1e1e1;
   --font: akzidenz-grotesk-next, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --kop-hoogte: 73px;
+  --kop-hoogte: 92px;
+  --ruimte: clamp(16px, 1.8vw, 36px); /* lucht tussen header, app en footer */
   --radius: 6px;
 
   /* namen die de overgenomen 6.1-stijlen (header, footer, CMS) gebruiken */
@@ -95,11 +96,11 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8rem 3rem 0rem 3rem;
+  padding: 16px 3rem;
   max-width: 1200px;
   margin: 0 auto;
   overflow: visible;
-  height: 73px;
+  height: var(--kop-hoogte);
 }
 
 .site-logo {
@@ -364,7 +365,8 @@ img {
 }
 
 .hoofdinhoud {
-  padding-top: var(--kop-hoogte);
+  padding-top: calc(var(--kop-hoogte) + var(--ruimte));
+  padding-bottom: var(--ruimte);
 }
 
 /* ============================ DE VAARTOCHT ============================ */
@@ -379,9 +381,11 @@ img {
     'bediening bediening';
   gap: var(--gat);
   padding: var(--gat);
-  height: calc(100vh - var(--kop-hoogte));
-  height: calc(100dvh - var(--kop-hoogte));
-  min-height: 620px;
+  margin: 0 var(--ruimte);
+  border-radius: 10px;
+  height: calc(100vh - var(--kop-hoogte) - 2 * var(--ruimte));
+  height: calc(100dvh - var(--kop-hoogte) - 2 * var(--ruimte));
+  min-height: 520px;
   background: var(--grijs);
   color: var(--tekst);
   font-size: clamp(15px, 0.45vw + 9px, 26px);
@@ -392,6 +396,8 @@ img {
 .vaartocht:fullscreen {
   height: 100vh;
   min-height: 0;
+  margin: 0;
+  border-radius: 0;
 }
 
 .vaartocht.is-kiosk {
@@ -599,28 +605,53 @@ img {
   font-size: 0.85em;
 }
 
-.film__speel {
+/* Gepauzeerd (door op de film te tikken): rustige melding, geen knop */
+.film__pauze {
   position: absolute;
   left: 50%;
-  top: 50%;
+  bottom: 1.2em;
   z-index: 3;
-  transform: translate(-50%, -50%);
-  width: 5.5em;
-  height: 5.5em;
-  border-radius: 50%;
-  border: 4px solid #fff;
-  background: rgba(215, 47, 25, 0.92);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.45em 1.1em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.9em;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.film__speel svg {
-  width: 2.6em;
-  height: 2.6em;
+.film__pauze svg {
+  width: 1.2em;
+  height: 1.2em;
   fill: #fff;
-  margin-left: 0.25em;
+}
+
+/* Kaart groot: de film staat klein in de hoek; tikken = terug naar de film */
+.film__terug {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 0 0.6em;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 700 0.85em var(--font);
+  cursor: pointer;
+}
+
+.film__terug span {
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
 }
 
 .film__sleep,
@@ -661,30 +692,33 @@ img {
   background: rgba(0, 0, 0, 0.82);
 }
 
-.film__einde {
+/* ---------- kaart groot (over de hele app) ---------- */
+.vaartocht.is-kaart-groot .kaartpaneel {
   position: absolute;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5em;
-  align-items: center;
-  justify-content: center;
-  padding: 1em;
-  color: #fff;
-  text-align: center;
-  background: rgba(30, 83, 75, 0.88);
+  inset: var(--gat);
+  z-index: 1200;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
 }
 
-.film__einde p {
-  margin: 0;
-  max-width: 32em;
+.vaartocht.is-kaart-groot .film {
+  position: absolute;
+  left: calc(var(--gat) * 2);
+  bottom: calc(var(--gat) * 2);
+  z-index: 1300;
+  width: clamp(220px, 26%, 460px);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
 }
 
-.film__einde-titel {
-  font-size: 1.9em;
-  font-weight: 800;
+.vaartocht.is-kaart-groot .film__pijl,
+.vaartocht.is-kaart-groot .film__bron,
+.vaartocht.is-kaart-groot .film__pauze,
+.vaartocht.is-kaart-groot .film__nu-titel {
+  display: none;
 }
+
 
 /* ---------- routebalk (mini-map onder de film) ---------- */
 .routebalk {
@@ -863,6 +897,32 @@ img {
   gap: 0.4em;
 }
 
+.kaartknop-groep {
+  display: flex;
+  gap: 0.4em;
+}
+
+.kaartpaneel__onder {
+  position: absolute;
+  left: 0.6em;
+  bottom: 0.6em;
+  z-index: 800;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  max-width: calc(100% - 1.2em);
+}
+
+/* Kaart groot: linksonder staat de kleine film, dus deze knoppen rechtsboven onder de zoomknoppen */
+.vaartocht.is-kaart-groot .kaartpaneel__onder {
+  left: auto;
+  right: 0.6em;
+  top: 7em;
+  bottom: auto;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
 .kaartknop {
   min-width: 2.6em;
   height: 2.6em;
@@ -878,13 +938,25 @@ img {
 
 .kaartknop--tekst {
   font-size: 0.8em;
-  height: 3.2em;
+  height: 3em;
+  white-space: nowrap;
 }
 
 .kaartknop[aria-pressed='true'] {
   background: var(--hua-groen);
   border-color: var(--hua-groen);
   color: #fff;
+}
+
+.kaartknop--groot {
+  background: var(--hua-rood);
+  border-color: var(--hua-rood);
+  color: #fff;
+}
+
+.kaartknop--groot[aria-pressed='true'] {
+  background: var(--hua-groen-donker);
+  border-color: var(--hua-groen-donker);
 }
 
 .kaartpaneel__hint {
@@ -902,7 +974,7 @@ img {
 }
 
 .kaartpaneel .leaflet-control-attribution {
-  font-size: 11px;
+  font-size: 10px;
 }
 
 .poi {
@@ -1795,14 +1867,15 @@ img {
 
 /* ============================ FOOTER (uit 6.1) ============================ */
 .site-footer {
-  border-top: 1px solid #eee;
+  margin-top: var(--ruimte);
+  border-top: 1px solid #e5e5e5;
   background: #fff;
 }
 
 .footer-inner {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 3rem 2rem 2rem;
+  padding: 4rem 2rem 3rem;
   font-size: 0.95rem;
   color: var(--black);
 }
@@ -2011,13 +2084,12 @@ img {
 /* ============================ RESPONSIVE ============================ */
 @media (max-width: 1024px) {
   :root {
-    --kop-hoogte: 76px;
+    --kop-hoogte: 84px;
   }
 
   .header-inner {
     max-width: 100%;
-    height: 76px;
-    padding: 0.5rem 1.5rem;
+    padding: 12px 1.5rem;
     gap: 1rem;
   }
 
@@ -2115,6 +2187,24 @@ img {
   .lightbox {
     position: fixed;
     z-index: 6000;
+  }
+
+  /* Kaart groot op telefoon/staand scherm: vult het scherm, film klein linksonder */
+  .vaartocht.is-kaart-groot .kaartpaneel {
+    position: fixed;
+    inset: 0;
+    z-index: 5500;
+    height: auto;
+    border-radius: 0;
+  }
+
+  .vaartocht.is-kaart-groot .film {
+    position: fixed;
+    left: 12px;
+    bottom: 12px;
+    z-index: 5600;
+    width: min(46vw, 320px);
+    max-height: none;
   }
 }
 

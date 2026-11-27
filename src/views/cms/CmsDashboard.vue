@@ -16,10 +16,11 @@ const teVerwijderen = ref(null)
 const herstelVragen = ref(false)
 const importVeld = ref(null)
 
+// In de volgorde van de vaart, met de uitgerekende momenten in de film.
 const lijst = computed(() => {
   const q = zoek.value.trim().toLowerCase()
-  if (!q) return content.gesorteerd
-  return content.gesorteerd.filter((p) =>
+  if (!q) return content.alleOpRoute
+  return content.alleOpRoute.filter((p) =>
     [p.code, p.titel?.nl, p.titel?.en, p.tekst?.nl].some((v) => String(v || '').toLowerCase().includes(q)),
   )
 })
@@ -54,10 +55,6 @@ async function wisselZichtbaar(p) {
 async function verwijder(p) {
   teVerwijderen.value = null
   await uitvoeren(() => content.puntVerwijderen(p.id), `Punt ${p.code} (${p.titel?.nl}) is verwijderd.`)
-}
-
-async function verschuif(p, richting) {
-  await uitvoeren(() => content.verschuif(p.id, richting))
 }
 
 async function zaai() {
@@ -114,6 +111,7 @@ async function importeer(e) {
       <p class="cms-panel__uitleg">
         Elk punt is een brug of plek langs de Oudegracht. Een punt verschijnt in de app als de boot er in de film langs vaart,
         met tekst, een kijkvraag en foto’s uit het archief. Bezoekers kunnen een punt aantikken om ernaartoe te varen.
+        De volgorde en het moment in de film volgen vanzelf uit de plek op de kaart.
       </p>
       <div class="cms-btn-row" style="justify-content: space-between">
         <div class="cms-field" style="margin: 0; min-width: 260px">
@@ -134,10 +132,9 @@ async function importeer(e) {
           <caption class="sr-only">Alle punten langs de route, in de volgorde van de vaart</caption>
           <thead>
             <tr>
-              <th scope="col">Volgorde</th>
               <th scope="col">Code</th>
               <th scope="col">Titel</th>
-              <th scope="col">Moment in film</th>
+              <th scope="col">In de film</th>
               <th scope="col">Foto’s</th>
               <th scope="col">Geluid</th>
               <th scope="col">In de app</th>
@@ -146,21 +143,18 @@ async function importeer(e) {
           </thead>
           <tbody>
             <tr v-if="!lijst.length">
-              <td colspan="8" class="cms-empty">Geen punten gevonden.</td>
+              <td colspan="7" class="cms-empty">Geen punten gevonden.</td>
             </tr>
-            <tr v-for="(p, i) in lijst" :key="p.id" :class="{ 'is-verborgen': p.actief === false }">
-              <td>
-                <div class="cms-volgorde">
-                  <button type="button" :disabled="i === 0 || bezig || !!zoek" :aria-label="`${p.code} omhoog`" @click="verschuif(p, -1)">▲</button>
-                  <button type="button" :disabled="i === lijst.length - 1 || bezig || !!zoek" :aria-label="`${p.code} omlaag`" @click="verschuif(p, 1)">▼</button>
-                </div>
-              </td>
+            <tr v-for="p in lijst" :key="p.id" :class="{ 'is-verborgen': p.actief === false }">
               <td><span class="cms-code" :class="{ 'cms-code--plek': p.type === 'plek' }">{{ p.code }}</span></td>
               <td>
                 <strong>{{ p.titel?.nl || '(geen titel)' }}</strong>
                 <div class="cms-hulp">{{ p.type === 'brug' ? 'Brug' : p.type === 'start' ? 'Start' : 'Plek' }}<span v-if="!p.titel?.en"> · Engelse titel ontbreekt</span></div>
               </td>
-              <td style="white-space: nowrap; font-variant-numeric: tabular-nums">{{ mmss(p.tStart) }} – {{ mmss(p.tEind) }}</td>
+              <td style="white-space: nowrap; font-variant-numeric: tabular-nums">
+                boot op {{ mmss(p.tAankomst) }}
+                <div class="cms-hulp">info vanaf {{ mmss(p.tVanaf) }}</div>
+              </td>
               <td>{{ p.afbeeldingen?.length || 0 }}</td>
               <td>{{ geluidNaam(p.geluid) }}</td>
               <td>

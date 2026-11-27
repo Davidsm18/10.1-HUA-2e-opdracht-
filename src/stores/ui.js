@@ -16,7 +16,8 @@ function leesKiosk() {
 
 export const useUiStore = defineStore('ui', () => {
   const introOpen = ref(false)
-  const introVanWachtstand = ref(false) // nieuwe bezoeker op het digibord: film begint opnieuw
+  const introNieuweStart = ref(false) // uitleg verscheen vanzelf: na 'Start' begint de film vooraan
+  const kaartGroot = ref(false) // kaart vergroot over het hele scherm, film klein in de hoek
   const colofonOpen = ref(false)
   const lightbox = ref(null) // { puntId, index }
   const kiosk = ref(leesKiosk())
@@ -44,11 +45,13 @@ export const useUiStore = defineStore('ui', () => {
     introOpen.value = false
     colofonOpen.value = false
     lightbox.value = null
+    kaartGroot.value = false
   }
 
   return {
     introOpen,
-    introVanWachtstand,
+    introNieuweStart,
+    kaartGroot,
     colofonOpen,
     lightbox,
     kiosk,

@@ -5,8 +5,12 @@ import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { supabase, supabaseEnabled } from '@/composables/useSupabase'
 import { standaardPunten, standaardInstellingen } from '@/data/standaard'
+import { maakTijdlijn, projecteer, tijdOpAfstand } from '@/composables/useRouteWiskunde'
 
-const LOKAAL_KEY = 'oudegracht-cms-v1'
+const LOKAAL_KEY = 'oudegracht-cms-v2'
+
+// Hoeveel seconden vóór aankomst van de boot de informatie verschijnt (als het punt zelf niets aangeeft).
+export const STANDAARD_VOORLOOP = { brug: 10, plek: 3, start: 0 }
 const kopie = (x) => JSON.parse(JSON.stringify(x))
 
 function isObject(x) {
@@ -34,12 +38,17 @@ function naarRij(p) {
     kijkvraag: p.kijkvraag,
     lat: p.lat,
     lng: p.lng,
-    t_start: p.tStart,
-    t_eind: p.tEind,
-    t_spring: p.tSpring,
+    voorloop: Number.isFinite(Number(p.voorloop)) && p.voorloop !== '' && p.voorloop !== null ? Number(p.voorloop) : null,
     geluid: p.geluid,
     afbeeldingen: p.afbeeldingen || [],
   }
+}
+
+/** Alleen de velden die we opslaan (de uitgerekende tijden niet). */
+function opTeSlaan(p) {
+  // eslint-disable-next-line no-unused-vars
+  const { s, tAankomst, tVanaf, tSpring, ...rest } = p
+  return rest
 }
 
 function vanRij(r) {
@@ -54,9 +63,7 @@ function vanRij(r) {
     kijkvraag: r.kijkvraag || {},
     lat: r.lat,
     lng: r.lng,
-    tStart: Number(r.t_start) || 0,
-    tEind: Number(r.t_eind) || 0,
-    tSpring: Number(r.t_spring) || 0,
+    voorloop: r.voorloop ?? null,
     geluid: r.geluid || 'geen',
     afbeeldingen: r.afbeeldingen || [],
   }
@@ -76,16 +83,41 @@ export const useContentStore = defineStore('content', () => {
   const lokaalAangepast = ref(false)
   const modus = supabaseEnabled ? 'supabase' : 'demo'
 
-  const gesorteerd = computed(() => [...punten.value].sort((a, b) => (a.volgorde ?? 0) - (b.volgorde ?? 0)))
-  const zichtbaar = computed(() => gesorteerd.value.filter((p) => p.actief !== false))
-  const opTijd = computed(() => [...zichtbaar.value].sort((a, b) => a.tStart - b.tStart || a.volgorde - b.volgorde))
+  // De tijdlijn (ijkpunten) koppelt filmtijd aan plekken op de route.
+  const tijdlijn = computed(() => maakTijdlijn(instellingen.value.ijkpunten))
 
-  /** Het punt dat bij tijdstip t hoort (bij overlap: het punt dat het laatst begon). */
+  /**
+   * Rekent voor een punt uit wanneer de boot er in de film is:
+   *  s         = afstand langs de route (meter)
+   *  tAankomst = moment waarop de boot bij het punt is
+   *  tVanaf    = moment waarop de informatie verschijnt (voorloop seconden eerder)
+   *  tSpring   = waar de film naartoe vaart als je het punt aantikt (boot komt bij het punt aan)
+   */
+  function berekenTijden(p) {
+    const lat = Number(p.lat)
+    const lng = Number(p.lng)
+    const s = Number.isFinite(lat) && Number.isFinite(lng) ? projecteer(lat, lng).s : 0
+    const tAankomst = tijdOpAfstand(tijdlijn.value, s)
+    const eigen = p.voorloop === '' || p.voorloop === null || p.voorloop === undefined ? NaN : Number(p.voorloop)
+    const voorloop = Number.isFinite(eigen) ? Math.max(0, eigen) : STANDAARD_VOORLOOP[p.type] ?? 3
+    const tVanaf = p.type === 'start' ? 0 : Math.max(0, tAankomst - voorloop)
+    const tSpring = p.type === 'start' ? 0 : Math.max(0, tAankomst - (p.type === 'brug' ? 3 : 1))
+    return { ...p, s, tAankomst, tVanaf, tSpring, voorloopGebruikt: voorloop }
+  }
+
+  const gesorteerd = computed(() => [...punten.value].sort((a, b) => (a.volgorde ?? 0) - (b.volgorde ?? 0)))
+  // Alle punten met uitgerekende tijden, in de volgorde van de vaart (zuid → noord).
+  const alleOpRoute = computed(() =>
+    gesorteerd.value.map(berekenTijden).sort((a, b) => a.s - b.s || (a.volgorde ?? 0) - (b.volgorde ?? 0)),
+  )
+  const zichtbaar = computed(() => alleOpRoute.value.filter((p) => p.actief !== false))
+  const opTijd = zichtbaar
+
+  /** Het punt dat bij tijdstip t hoort: het laatste punt waarvan de informatie al verschenen is. */
   function puntOpTijd(t) {
     let gevonden = null
-    for (const p of opTijd.value) if (t >= p.tStart && t < p.tEind) gevonden = p
-    if (!gevonden) for (const p of opTijd.value) if (p.tStart <= t) gevonden = p
-    return gevonden || opTijd.value[0] || null
+    for (const p of zichtbaar.value) if (p.tVanaf <= t + 0.01) gevonden = p
+    return gevonden || zichtbaar.value[0] || null
   }
 
   function leesLokaal() {
@@ -152,7 +184,8 @@ export const useContentStore = defineStore('content', () => {
   }
 
   async function puntOpslaan(punt) {
-    const p = kopie(punt)
+    const p = opTeSlaan(kopie(punt))
+    delete p.voorloopGebruikt
     if (!p.id) p.id = nieuwId()
     if (p.volgorde === undefined || p.volgorde === null || p.volgorde === '') {
       p.volgorde = Math.max(0, ...punten.value.map((x) => Number(x.volgorde) || 0)) + 10
@@ -280,9 +313,12 @@ export const useContentStore = defineStore('content', () => {
     modus,
     databaseLeeg,
     lokaalAangepast,
+    tijdlijn,
     gesorteerd,
+    alleOpRoute,
     zichtbaar,
     opTijd,
+    berekenTijden,
     puntOpTijd,
     laad,
     zaaiStandaard,

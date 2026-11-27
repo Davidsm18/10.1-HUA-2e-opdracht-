@@ -15,11 +15,9 @@ create table if not exists public.og_punten (
   titel        jsonb not null default '{}'::jsonb,   -- { "nl": "...", "en": "..." }
   tekst        jsonb not null default '{}'::jsonb,
   kijkvraag    jsonb not null default '{}'::jsonb,
-  lat          double precision,
+  lat          double precision,                      -- de plek bepaalt wanneer de boot er in de film is
   lng          double precision,
-  t_start      real not null default 0,              -- seconden in de film
-  t_eind       real not null default 0,
-  t_spring     real not null default 0,
+  voorloop     real,                                  -- info zoveel seconden vóór aankomst tonen (leeg = standaard)
   geluid       text not null default 'geen',
   afbeeldingen jsonb not null default '[]'::jsonb,   -- lijst met archiefbeelden/uploads
   updated_at   timestamptz not null default now()

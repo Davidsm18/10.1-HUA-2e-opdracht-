@@ -117,9 +117,9 @@ function toets(e) {
         class="halte"
         :class="[
           `halte--${p.type}`,
-          { 'is-actief': p.id === punt?.id, 'is-gepasseerd': p.tSpring <= speler.tijd + 0.2 },
+          { 'is-actief': p.id === punt?.id, 'is-gepasseerd': p.tAankomst <= speler.tijd + 0.2 },
         ]"
-        :style="{ left: pct(p.tSpring) }"
+        :style="{ left: pct(p.tAankomst) }"
       >
         <button type="button" class="halte__knop" :aria-label="`${lang.t('app.vaarNaar')} ${p.code} – ${tekst(p.titel, lang.current)}`" @click="naar(p)">
           <span class="halte__code">{{ p.code }}</span>

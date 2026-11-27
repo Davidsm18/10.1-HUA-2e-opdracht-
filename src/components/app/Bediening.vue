@@ -1,22 +1,16 @@
 <script setup>
-// Grote knoppen voor het digibord: afspelen, geluid, uitleg, colofon, taal en volledig scherm.
+// Grote knoppen voor het digibord: geluid, uitleg, colofon en volledig scherm.
+// (De film speelt vanzelf in een lus; taal wisselen kan via de header.)
 import { onBeforeUnmount, onMounted } from 'vue'
-import { useSpelerStore } from '@/stores/speler'
 import { useUiStore } from '@/stores/ui'
 import { useLangStore } from '@/stores/lang'
 import { useGeluid } from '@/composables/useGeluid'
 
 const props = defineProps({ doel: { type: Object, default: null } })
 
-const speler = useSpelerStore()
 const ui = useUiStore()
 const lang = useLangStore()
 const geluid = useGeluid()
-
-function speelPauze() {
-  geluid.ontgrendel()
-  speler.wissel()
-}
 
 function geluidWissel() {
   geluid.ontgrendel()
@@ -68,12 +62,6 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', opFullscr
     </div>
 
     <div class="bediening__knoppen">
-      <button type="button" class="bknop bknop--hoofd" :aria-label="speler.speelt ? lang.t('video.pauzeren') : lang.t('video.afspelen')" @click="speelPauze">
-        <svg v-if="speler.speelt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
-        <svg v-else viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-        <span>{{ speler.speelt ? lang.t('knoppen.pauze') : lang.t('knoppen.afspelen') }}</span>
-      </button>
-
       <button type="button" class="bknop" :aria-pressed="geluid.aan.value" @click="geluidWissel">
         <svg v-if="geluid.aan.value" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 9v6h4l5 4V5L8 9H4z" /><path class="lijn" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
@@ -94,7 +82,8 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', opFullscr
         <span>{{ lang.t('knoppen.colofon') }}</span>
       </button>
 
-      <button type="button" class="bknop bknop--taal" :lang="lang.current === 'nl' ? 'en' : 'nl'" @click="taal">
+      <!-- De taalknop staat al in de header; alleen bij volledig scherm (header onzichtbaar) tonen we hem hier. -->
+      <button v-if="ui.volledigScherm" type="button" class="bknop bknop--taal" :lang="lang.current === 'nl' ? 'en' : 'nl'" @click="taal">
         <span class="bknop__taal" aria-hidden="true">{{ lang.t('knoppen.taalKort') }}</span>
         <span>{{ lang.t('knoppen.taal') }}</span>
       </button>

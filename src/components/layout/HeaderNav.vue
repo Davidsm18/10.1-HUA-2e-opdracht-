@@ -109,7 +109,7 @@ const resultaten = computed(() => {
       return { p, score }
     })
     .filter((r) => r.score > 0)
-    .sort((a, b) => b.score - a.score || a.p.tStart - b.p.tStart)
+    .sort((a, b) => b.score - a.score || a.p.s - b.p.s)
     .map((r) => r.p)
     .slice(0, 6)
 })
