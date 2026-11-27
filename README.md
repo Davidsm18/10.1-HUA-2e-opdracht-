@@ -1,0 +1,78 @@
+# Ontmoet de Oudegracht
+
+Interactieve webapplicatie voor de tentoonstelling **‘Ontmoet de Oudegracht’** van Het Utrechts Archief (maart 2027, 900 jaar Oudegracht).
+Schoolproject module 10.1 / 6.1 Webdevelopment, Grafisch Lyceum Utrecht (2026-2027).
+
+Bezoekers varen mee met een film uit 1929 (Polygoon, *Een vaart door de Utrechtsche grachten*). Naast de film loopt een kaart live mee:
+een bootje vaart over de Oudegracht van de Hamburgerbrug/Gaardbrug tot onder de Stadhuisbrug. Bij elke brug en plek verschijnen tekst,
+een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van Het Utrechts Archief.
+
+## Wat kan de app?
+
+| Eis of wens uit de opdracht | Hoe het is opgelost |
+| --- | --- |
+| Video in beeld, informatie bij punten langs de gracht | Film links, infopaneel rechts verandert vanzelf per brug/plek |
+| Interactieve kaart naast de video die live meeloopt | Eigen kaart (OpenStreetMap-data in HUA-stijl); boot vaart mee, gevaren stuk kleurt rood, kaart volgt de boot |
+| Info op basis van waar je vaart | Per punt een tijdvak in de film; tekst, kijkvraag en archiefbeelden wisselen automatisch |
+| Punten op de kaart aanklikken om erheen te ‘varen’ (vooruit of terug) | Tik op een punt of op de route: de film spoelt zichtbaar vooruit/terug, de boot vaart mee |
+| Groot digibord met touch, geen hover | Grote knoppen, vegen over de film, pijlen aan de zijkant, geen mouseover nodig |
+| Doelgroep families | Korte teksten, kijkvragen voor kinderen, geluiden, foto's groot te bekijken |
+| Logo HUA + knop met colofon | Logo in header en bedieningsbalk; knop ‘Over deze app’ |
+| Taal instellen (wens) | Nederlands / Engels, overal in de app |
+| Huisstijl | Kleuren, logo en lettertype van hetutrechtsarchief.nl; header en footer van de HUA-site |
+| Geluid (geen muziek) | Water en bootje + per plek een geluid (klokken, meeuwen, handbel, paard en tram…), aan/uit-knop |
+| Toegankelijkheid (overheid) | WCAG 2.1 AA als uitgangspunt: toetsenbord, schermlezer, contrast, ‘minder beweging’ |
+| Uitleg bij de start, wegklikbaar | Uitleg-pop-up; op het digibord eerst een wachtstand die van afstand uitnodigt |
+| Mini-map / waar ben je | Routebalk onder de film met alle haltes en het bootje |
+| Beheer zonder technische kennis (CMS) | CMS op `/cms`: punten, teksten, tijden, kaartplek, foto's, geluid, instellingen |
+
+## Starten (op je eigen computer)
+
+Nodig: [Node.js](https://nodejs.org) 18 of nieuwer.
+
+```bash
+npm install      # eenmalig
+npm run dev      # start op http://localhost:5173
+npm run build    # maakt de online-versie in de map dist/
+```
+
+- App: <http://localhost:5173>
+- Digibord (kioskmodus): <http://localhost:5173/?kiosk=1> (terug naar normaal: `?kiosk=0`)
+- CMS: <http://localhost:5173/cms>
+  - Zonder database draait het CMS in **demo-modus** (inloggen met `admin@hua.nl` / `admin123`, wijzigingen alleen in je eigen browser).
+  - Met Supabase: zie [docs/supabase-koppelen.md](docs/supabase-koppelen.md).
+
+De film staat in `public/video/oudegracht-1929.mp4` (fragment uit de collectie van Het Utrechts Archief, aangeleverd via de opdracht).
+
+## Mappen
+
+```
+├── README.md
+├── docs/                    documentatie (debriefing, PvA, TO, offerte, testrapport, logboek, handleidingen)
+├── src/                     broncode (Vue 3)
+│   ├── components/app/      onderdelen van de vaartocht (film, kaart, routebalk, info, pop-ups)
+│   ├── components/cms/      onderdelen van het CMS
+│   ├── components/layout/   header en footer (overgenomen uit het 6.1-project, HUA-stijl)
+│   ├── composables/         herbruikbare logica (routeberekening, geluid, kaart, beelden, upload)
+│   ├── data/                standaardinhoud (punten, teksten, tijden) en de vaarroute
+│   ├── i18n/                vertalingen NL/EN
+│   ├── stores/              gedeelde toestand (Pinia): inhoud, speler, taal, interface, inloggen
+│   └── views/               pagina's (app en CMS)
+├── public/                  film, kaartdata, logo's
+├── api/                     serverfunctie die een archieflink omzet naar foto + gegevens (Vercel)
+├── scripts/maak-kaart.mjs   maakt de kaart uit OpenStreetMap-data
+└── supabase/setup.sql       database-opzet (tabellen + beveiliging)
+```
+
+## Techniek
+
+Vue 3 + Vite, Pinia, Vue Router, Leaflet (kaart), Web Audio API (geluid), Supabase (database, inloggen en opslag; optioneel), Vercel (hosting).
+Zie [docs/technisch-ontwerp.md](docs/technisch-ontwerp.md).
+
+## Bronnen en rechten
+
+- Film: *Een vaart door de Utrechtsche grachten*, Polygoon Film Haarlem (1929), collectie Het Utrechts Archief.
+- Foto's en tekeningen: beeldbank Het Utrechts Archief (maker en catalogusnummer staan bij elke afbeelding).
+- Teksten bij de punten: ‘Bronmateriaal en info’, Het Utrechts Archief.
+- Kaart: © OpenStreetMap-bijdragers (ODbL).
+- Header en footer: gebaseerd op hetutrechtsarchief.nl (overgenomen uit het eigen 6.1-project).
