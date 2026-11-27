@@ -1,0 +1,812 @@
+/* CMS — gebaseerd op het CMS van het 6.1-project, in de kleuren van Het Utrechts Archief */
+
+.cms-app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+  background: var(--gray);
+  font-family: var(--font);
+  color: #222;
+}
+
+/* Sidebar */
+.cms-sidebar {
+  background: var(--hua-groen-donker);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  gap: 0.25rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.cms-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.5rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 1rem;
+}
+
+.cms-sidebar__brand img {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+}
+
+.cms-sidebar__brand h1 {
+  font-size: 1rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.cms-sidebar__brand span {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.cms-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+}
+
+.cms-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  color: #fff;
+  text-decoration: none;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cms-nav__link:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cms-nav__link.router-link-exact-active {
+  background: var(--hua-rood);
+}
+
+.cms-nav__link svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.cms-nav__link:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+}
+
+.cms-nav__divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 0.75rem 0.25rem;
+}
+
+.cms-sidebar__footer {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  padding: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin-top: 1rem;
+  line-height: 1.4;
+}
+
+/* Hoofdgebied */
+.cms-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cms-topbar {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+}
+
+.cms-topbar__title {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--hua-groen-donker);
+}
+
+.cms-topbar__user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.cms-topbar__mode {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.cms-topbar__mode--demo {
+  background: #fff3cd;
+  color: #6e5300;
+}
+
+.cms-topbar__mode--supabase {
+  background: #d1f0d9;
+  color: var(--hua-groen-donker);
+}
+
+.cms-content {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Blokken */
+.cms-panel {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cms-panel__title {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  color: var(--hua-groen-donker);
+}
+
+.cms-panel__uitleg {
+  margin: 0 0 1.2rem;
+  color: #555;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+/* Knoppen */
+.cms-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 4px;
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  font-family: inherit;
+}
+
+.cms-btn--primary {
+  background: var(--hua-rood);
+  color: #fff;
+}
+
+.cms-btn--secondary {
+  background: var(--hua-groen);
+  color: #fff;
+}
+
+.cms-btn--ghost {
+  background: #fff;
+  color: #222;
+  border: 1px solid #b5b5b5;
+}
+
+.cms-btn--danger {
+  background: #a82214;
+  color: #fff;
+}
+
+.cms-btn--klein {
+  min-height: 2.1rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.cms-btn:hover {
+  opacity: 0.9;
+}
+
+.cms-btn--ghost:hover {
+  background: #f2f2f2;
+  opacity: 1;
+}
+
+.cms-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cms-btn-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Formuliervelden */
+.cms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1.25rem;
+}
+
+.cms-field label,
+.cms-field .cms-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #333;
+}
+
+.cms-field input[type='text'],
+.cms-field input[type='email'],
+.cms-field input[type='password'],
+.cms-field input[type='number'],
+.cms-field input[type='search'],
+.cms-field input[type='url'],
+.cms-field textarea,
+.cms-field select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #949494;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: #222;
+}
+
+.cms-field input:focus,
+.cms-field textarea:focus,
+.cms-field select:focus {
+  outline: none;
+  border-color: var(--hua-groen);
+  box-shadow: 0 0 0 3px rgba(36, 112, 101, 0.25);
+}
+
+.cms-field [aria-invalid='true'] {
+  border-color: #a82214;
+  box-shadow: 0 0 0 2px rgba(168, 34, 20, 0.2);
+}
+
+.cms-field textarea {
+  min-height: 100px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+.cms-hulp {
+  font-size: 0.82rem;
+  color: #555;
+}
+
+.cms-foutje {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a82214;
+}
+
+.cms-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cms-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--hua-groen);
+}
+
+.cms-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.5rem;
+}
+
+.cms-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 900px) {
+  .cms-grid,
+  .cms-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tabel */
+.cms-tabel-wrap {
+  overflow-x: auto;
+}
+
+.cms-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+.cms-table th,
+.cms-table td {
+  text-align: left;
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid #e5e5e5;
+  vertical-align: middle;
+}
+
+.cms-table th {
+  background: #f9f9f9;
+  font-size: 0.8rem;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cms-table tr:last-child td {
+  border-bottom: none;
+}
+
+.cms-table tr:hover td {
+  background: #fafafa;
+}
+
+.cms-table tr.is-verborgen td {
+  color: #777;
+}
+
+.cms-code {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.1rem;
+  height: 2.1rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--hua-groen);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.85rem;
+}
+
+.cms-code--plek {
+  background: #fff;
+  color: var(--hua-groen-donker);
+  border: 2px solid var(--hua-groen);
+}
+
+.cms-volgorde {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cms-volgorde button {
+  width: 2rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid #b5b5b5;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.cms-volgorde button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cms-bevestig {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #a82214;
+}
+
+/* Meldingen */
+.cms-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.cms-alert--success {
+  background: #d1f0d9;
+  color: #14473f;
+}
+
+.cms-alert--error {
+  background: #fde2dc;
+  color: #8f1d10;
+}
+
+.cms-alert--info {
+  background: #e7f0fb;
+  color: #1f4a82;
+}
+
+.cms-alert--waarschuwing {
+  background: #fff3cd;
+  color: #5c4500;
+}
+
+.cms-alert code {
+  background: rgba(0, 0, 0, 0.06);
+  padding: 0 0.25rem;
+  border-radius: 3px;
+}
+
+/* Inloggen */
+.cms-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--hua-groen) 0%, var(--hua-groen-donker) 100%);
+  padding: 2rem;
+  font-family: var(--font);
+}
+
+.cms-login__card {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.cms-login__logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+}
+
+.cms-login__title {
+  margin: 0 0 0.4rem;
+  color: var(--hua-groen-donker);
+  font-size: 1.6rem;
+}
+
+.cms-login__subtitle {
+  margin: 0 0 1.5rem;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.cms-login__hint {
+  margin-top: 1rem;
+  padding: 0.7rem 0.9rem;
+  background: #fff7e0;
+  border-left: 3px solid var(--hua-goud);
+  font-size: 0.85rem;
+  color: #4d3b00;
+  border-radius: 4px;
+  line-height: 1.45;
+}
+
+/* Tabs (NL / EN) */
+.cms-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid #e5e5e5;
+  margin-bottom: 1.2rem;
+}
+
+.cms-tab {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  background: transparent;
+  font: 700 0.95rem var(--font);
+  color: #555;
+  cursor: pointer;
+}
+
+.cms-tab[aria-selected='true'] {
+  color: var(--hua-groen-donker);
+  border-bottom-color: var(--hua-rood);
+}
+
+/* Tijd kiezen */
+.cms-video {
+  background: #111;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.cms-video video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  background: #111;
+}
+
+.cms-video__balk {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  padding: 0.6rem;
+  background: #222;
+  color: #fff;
+}
+
+.cms-video__balk button {
+  min-height: 2.2rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #666;
+  border-radius: 4px;
+  background: #333;
+  color: #fff;
+  font: 700 0.85rem var(--font);
+  cursor: pointer;
+}
+
+.cms-video__balk button:hover {
+  background: #444;
+}
+
+.cms-video__tijd {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.cms-tijdrij {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 900px) {
+  .cms-tijdrij {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cms-tijdveld {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.cms-tijdveld input {
+  width: 6.5rem;
+}
+
+.cms-tijdveld span {
+  font-variant-numeric: tabular-nums;
+  color: #555;
+  font-size: 0.85rem;
+}
+
+/* Kaart kiezen */
+.cms-kaart {
+  position: relative;
+  height: 380px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f2ede3;
+}
+
+.cms-kaart .leaflet-container {
+  height: 100%;
+  background: #f2ede3;
+  font-family: var(--font);
+}
+
+.cms-kaart__marker span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: var(--hua-rood);
+  color: #fff;
+  font: 800 14px var(--font);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+}
+
+.cms-kaart__ander span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #8a8a8a;
+  color: #555;
+  font: 700 11px var(--font);
+}
+
+/* Afbeeldingen beheren */
+.cms-afb-lijst {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.cms-afb {
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 1rem;
+  align-items: start;
+  padding: 0.8rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background: #fcfcfc;
+}
+
+.cms-afb img {
+  width: 140px;
+  height: 105px;
+  object-fit: cover;
+  border-radius: 4px;
+  background: #eee;
+}
+
+.cms-afb .cms-field {
+  margin-bottom: 0.6rem;
+}
+
+.cms-afb__knoppen {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+@media (max-width: 800px) {
+  .cms-afb {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-afb__knoppen {
+    flex-direction: row;
+  }
+}
+
+.cms-toevoegen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  border: 2px dashed #c9c9c9;
+  border-radius: 6px;
+}
+
+@media (max-width: 900px) {
+  .cms-toevoegen {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cms-toevoegen .cms-field {
+  margin-bottom: 0.4rem;
+}
+
+.cms-invoer-rij {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.cms-invoer-rij input {
+  flex: 1;
+  min-width: 0;
+}
+
+.cms-opslaanbalk {
+  position: sticky;
+  bottom: 0;
+  z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.9rem 1.2rem;
+  margin: 0 -0.2rem;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cms-opslaanbalk__ruimte {
+  flex: 1;
+}
+
+.cms-empty {
+  text-align: center;
+  color: #777;
+  padding: 2rem;
+}
+
+.cms-loading {
+  text-align: center;
+  color: #555;
+  padding: 2rem;
+}
+
+.cms-kiosklink {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.cms-kiosklink code {
+  padding: 0.4rem 0.6rem;
+  background: #f2f2f2;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 800px) {
+  .cms-app {
+    grid-template-columns: 1fr;
+  }
+
+  .cms-sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .cms-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .cms-content {
+    padding: 1rem;
+  }
+
+  .cms-topbar {
+    padding: 0.8rem 1rem;
+    flex-wrap: wrap;
+  }
+}
