@@ -1,0 +1,139 @@
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue'
+import VideoSpeler from '@/components/app/VideoSpeler.vue'
+import RouteBalk from '@/components/app/RouteBalk.vue'
+import KaartPaneel from '@/components/app/KaartPaneel.vue'
+import InfoPaneel from '@/components/app/InfoPaneel.vue'
+import Bediening from '@/components/app/Bediening.vue'
+import IntroPopup from '@/components/app/IntroPopup.vue'
+import ColofonPopup from '@/components/app/ColofonPopup.vue'
+import Lightbox from '@/components/app/Lightbox.vue'
+import { useContentStore } from '@/stores/content'
+import { useSpelerStore } from '@/stores/speler'
+import { useUiStore } from '@/stores/ui'
+import { useLangStore } from '@/stores/lang'
+import { useGeluid } from '@/composables/useGeluid'
+import { useInactief } from '@/composables/useInactief'
+import { tekst } from '@/composables/useBeeld'
+
+const content = useContentStore()
+const speler = useSpelerStore()
+const ui = useUiStore()
+const lang = useLangStore()
+const geluid = useGeluid()
+
+const vaartochtEl = ref(null)
+
+const huidigPunt = computed(() => content.puntOpTijd(speler.tijd))
+
+// Nieuw punt in beeld: voorlezen voor schermlezers en het geluid van die plek laten horen.
+watch(
+  () => huidigPunt.value?.id,
+  (nieuw, oud) => {
+    if (!nieuw || nieuw === oud) return
+    const p = huidigPunt.value
+    ui.aankondiging = `${lang.t('aria.nuBij')}: ${p.code} – ${tekst(p.titel, lang.current)}`
+    if (!speler.vaart && speler.speelt && !ui.wachtstand) geluid.speel(p.geluid)
+  },
+)
+
+// Na het 'varen' naar een punt: geluid van de plek waar je aankomt.
+watch(
+  () => speler.vaart,
+  (nu, voorheen) => {
+    if (voorheen && !nu && !ui.wachtstand && huidigPunt.value) geluid.speel(huidigPunt.value.geluid)
+  },
+)
+
+// Sfeergeluid (water en bootje) zolang de film speelt.
+watch(
+  () => speler.speelt && !ui.wachtstand && geluid.aan.value && geluid.ontgrendeld.value,
+  (moet) => (moet ? geluid.startSfeer() : geluid.stopSfeer()),
+)
+
+// In de wachtstand begint de film na afloop gewoon opnieuw.
+watch(
+  () => speler.isEinde,
+  (einde) => {
+    if (einde && ui.wachtstand) {
+      speler.zoek(0)
+      speler.speel()
+    }
+  },
+)
+
+onMounted(async () => {
+  await content.laad()
+  if (ui.kiosk) {
+    // Digibord: de film speelt vanzelf (zonder geluid) zodat het scherm ook van een afstand uitnodigt.
+    ui.wachtstand = true
+    speler.speel()
+  } else if (!ui.introGezien()) {
+    ui.introOpen = true
+  }
+})
+
+function eersteAanraking() {
+  if (!ui.wachtstand) return
+  ui.wachtstand = false
+  geluid.ontgrendel()
+  ui.introVanWachtstand = true
+  ui.introOpen = true
+}
+
+// Digibord: na een tijd zonder aanraking terug naar het begin (wachtstand).
+useInactief(
+  () => (ui.kiosk ? content.instellingen.inactiefSeconden || 90 : 0),
+  () => {
+    if (!ui.kiosk) return
+    ui.sluitAlles()
+    lang.zet('nl')
+    geluid.stopEffect()
+    speler.zoek(0)
+    speler.speel()
+    ui.wachtstand = true
+  },
+)
+</script>
+
+<template>
+  <section
+    id="vaartocht"
+    ref="vaartochtEl"
+    class="vaartocht"
+    :class="{ 'is-kiosk': ui.kiosk, 'is-wachtstand': ui.wachtstand, 'is-volledig': ui.volledigScherm }"
+    :aria-label="lang.t('app.titel')"
+    tabindex="-1"
+    @pointerdown.capture="eersteAanraking"
+  >
+    <h1 class="sr-only">{{ lang.t('app.titel') }} – {{ lang.t('app.ondertitel') }}</h1>
+
+    <div class="vaartocht__film">
+      <VideoSpeler :punt="huidigPunt" />
+      <RouteBalk :punt="huidigPunt" />
+    </div>
+
+    <div class="vaartocht__zij">
+      <KaartPaneel :punt="huidigPunt" />
+      <InfoPaneel :punt="huidigPunt" />
+    </div>
+
+    <Bediening :doel="vaartochtEl" />
+
+    <IntroPopup />
+    <ColofonPopup />
+    <Lightbox />
+
+    <div v-if="ui.wachtstand" class="wachtstand" aria-hidden="true">
+      <div class="wachtstand__knop">
+        <span class="wachtstand__hand">👆</span>
+        <span>
+          <strong>{{ lang.t('attract.tik') }}</strong>
+          <span lang="en">{{ lang.t('attract.tikEn') }}</span>
+        </span>
+      </div>
+    </div>
+
+    <p class="sr-only" aria-live="polite">{{ ui.aankondiging }}</p>
+  </section>
+</template>
