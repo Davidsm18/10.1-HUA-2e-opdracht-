@@ -371,7 +371,7 @@ img {
 
 /* ============================ DE VAARTOCHT ============================ */
 .vaartocht {
-  --gat: clamp(10px, 0.75vw, 22px);
+  --gat: clamp(14px, 1.1vw, 28px);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
@@ -385,8 +385,8 @@ img {
   border-radius: 10px;
   height: calc(100vh - var(--kop-hoogte) - 1.5 * var(--ruimte));
   height: calc(100dvh - var(--kop-hoogte) - 1.5 * var(--ruimte));
-  min-height: 520px;
-  background: var(--grijs);
+  min-height: 780px; /* op een laptop mag je iets scrollen: film en info blijven groot genoeg */
+  background: #d9d4c9; /* donkerder dan de kaarten, zodat film, kaart en info eruit springen */
   color: var(--tekst);
   font-size: clamp(15px, 0.45vw + 9px, 26px);
   outline: none;
@@ -418,7 +418,7 @@ img {
 .vaartocht__zij {
   grid-area: zij;
   display: grid;
-  grid-template-rows: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: var(--gat);
   min-height: 0;
   min-width: 0;
