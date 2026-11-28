@@ -97,7 +97,7 @@ function aanmelden() {
           <ul class="footer-contact-list">
             <li>
               <span class="footer-contact-icon" aria-hidden="true">📞</span>
-              <span>(030) 286 66 11</span>
+              <a href="tel:+31302866611" aria-label="Bel Het Utrechts Archief: (030) 286 66 11">(030) 286 66 11</a>
             </li>
             <li>
               <span class="footer-contact-icon" aria-hidden="true">@</span>

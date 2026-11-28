@@ -72,7 +72,7 @@ const ICONEN = {
           </li>
         </ol>
 
-        <button type="button" class="knop knop--rood knop--groot intro__start" data-autofocus @click="start">
+        <button v-if="ui.introNieuweStart" type="button" class="knop knop--rood knop--groot intro__start" data-autofocus @click="start">
           {{ lang.t('intro.start') }} ›
         </button>
       </div>
