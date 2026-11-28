@@ -16,7 +16,7 @@
   --grijs: #f6f6f6;
   --grijs-rand: #e1e1e1;
   --font: akzidenz-grotesk-next, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --kop-hoogte: 92px;
+  --kop-hoogte: 73px;
   --ruimte: clamp(28px, 3.2vw, 64px); /* lucht onder de header en boven de footer */
   --radius: 6px;
 
@@ -96,7 +96,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px 3rem;
+  padding: 0.8rem 3rem 0rem 3rem; /* zoals de header van 6.1 */
   max-width: 1200px;
   margin: 0 auto;
   overflow: visible;
@@ -127,11 +127,30 @@ img {
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  position: relative;
 }
 
-.search-toggle__sluit {
+/* Vergrootglas en kruisje (zoals 6.1) faden in elkaar over */
+.search-toggle .search_icon,
+#search-close {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+#search-close {
+  color: white;
   font-size: 2rem;
-  color: #fff;
+  font-weight: 600;
+  margin-top: -5px;
+}
+
+.search-toggle .is-weg {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
 }
 
 .search_icon img {
@@ -262,6 +281,7 @@ img {
 }
 
 /* zoekbalk */
+/* Zoekbalk zoals in 6.1: schuift in 1 seconde open en dicht met een fade */
 .search-bar {
   position: relative;
   display: block;
@@ -270,11 +290,28 @@ img {
   max-width: 800px;
   margin-left: 225px;
   width: 100%;
-  transition: opacity 0.4s ease;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition: all ease 1s, visibility 0s linear 1s;
 }
 
-.search-bar[hidden] {
-  display: none;
+.search-bar.is-open {
+  max-height: 420px;
+  opacity: 1;
+  visibility: visible;
+  transition: all ease 1s, visibility 0s;
+}
+
+.search-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 800px;
+  max-width: 100%;
+  border-top: 2px solid #ddd;
 }
 
 .search-bar__form {
@@ -2107,12 +2144,12 @@ img {
 /* ============================ RESPONSIVE ============================ */
 @media (max-width: 1024px) {
   :root {
-    --kop-hoogte: 84px;
+    --kop-hoogte: 76px;
   }
 
   .header-inner {
     max-width: 100%;
-    padding: 12px 1.5rem;
+    padding: 0.5rem 1.5rem;
     gap: 1rem;
   }
 

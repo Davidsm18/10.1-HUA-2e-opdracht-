@@ -165,10 +165,11 @@ function toets(event) {
         :aria-label="lang.t('header.searchOpenen')"
         @click.stop="toggleSearch"
       >
-        <span v-if="!searchOpen" class="search_icon" aria-hidden="true">
+        <!-- Zoals in 6.1: vergrootglas en kruisje faden in elkaar over -->
+        <span class="search_icon" :class="{ 'is-weg': searchOpen }" aria-hidden="true">
           <img src="/img/search_icon.png" alt="" />
         </span>
-        <span v-else class="search-toggle__sluit" aria-hidden="true">✕</span>
+        <span id="search-close" :class="{ 'is-weg': !searchOpen }" aria-hidden="true">✕</span>
       </button>
 
       <p v-if="ui.kiosk" class="kiosk-titel">
@@ -233,7 +234,7 @@ function toets(event) {
       </a>
     </div>
 
-    <div class="search-bar" id="site-search" :hidden="!searchOpen">
+    <div class="search-bar" id="site-search" :class="{ 'is-open': searchOpen }" :aria-hidden="!searchOpen" :inert="!searchOpen">
       <form action="#" method="get" class="search-bar__form" role="search" @submit.prevent="zoek">
         <label class="sr-only" for="zoekveld">{{ lang.t('header.searchLabel') }}</label>
         <input
