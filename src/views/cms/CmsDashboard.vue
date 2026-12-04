@@ -49,7 +49,7 @@ function bewerken(p) {
 }
 
 async function wisselZichtbaar(p) {
-  await uitvoeren(() => content.puntOpslaan({ ...p, actief: p.actief === false }), `Punt ${p.code} is nu ${p.actief === false ? 'zichtbaar' : 'verborgen'} in de app.`)
+  await uitvoeren(() => content.puntOpslaan({ ...p, actief: p.actief === false }), `Punt ${p.code} is nu ${p.actief === false ? 'zichtbaar' : 'verborgen'} op de website.`)
 }
 
 async function verwijder(p) {
@@ -101,7 +101,7 @@ async function importeer(e) {
 
     <div v-if="content.modus === 'supabase' && content.databaseLeeg" class="cms-alert cms-alert--info">
       <p style="margin: 0 0 0.6rem">
-        De database is nog leeg. De app toont nu de standaardinhoud. Zet die eerst in de database, dan kun je hem aanpassen.
+        De database is nog leeg. De website toont nu de standaardinhoud. Zet die eerst in de database, dan kun je hem aanpassen.
       </p>
       <button type="button" class="cms-btn cms-btn--secondary" :disabled="bezig" @click="zaai">Standaardinhoud in de database zetten</button>
     </div>
@@ -109,7 +109,7 @@ async function importeer(e) {
     <section class="cms-panel">
       <h2 class="cms-panel__title">Punten langs de route</h2>
       <p class="cms-panel__uitleg">
-        Elk punt is een brug of plek langs de Oudegracht. Een punt verschijnt in de app als de boot er in de film langs vaart,
+        Elk punt is een brug of plek langs de Oudegracht. Een punt verschijnt op de website als de boot er in de film langs vaart,
         met tekst, een kijkvraag en foto’s uit het archief. Bezoekers kunnen een punt aantikken om ernaartoe te varen.
         De volgorde en het moment in de film volgen vanzelf uit de plek op de kaart.
       </p>
@@ -137,7 +137,7 @@ async function importeer(e) {
               <th scope="col">In de film</th>
               <th scope="col">Foto’s</th>
               <th scope="col">Geluid</th>
-              <th scope="col">In de app</th>
+              <th scope="col">Op de website</th>
               <th scope="col" class="cms-acties">Acties</th>
             </tr>
           </thead>

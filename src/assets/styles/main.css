@@ -18,7 +18,7 @@
   --font: akzidenz-grotesk-next, 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --kop-hoogte: 73px;
   --ruimte: clamp(28px, 3.2vw, 64px); /* lucht onder de header en boven de footer */
-  --radius: 6px;
+  --radius: 0;
 
   /* namen die de overgenomen 6.1-stijlen (header, footer, CMS) gebruiken */
   --green: var(--hua-groen);
@@ -419,7 +419,7 @@ img {
   gap: var(--gat);
   padding: var(--gat);
   margin: 0 var(--ruimte);
-  border-radius: 10px;
+  border-radius: 0;
   height: calc(100vh - var(--kop-hoogte) - 1.5 * var(--ruimte));
   height: calc(100dvh - var(--kop-hoogte) - 1.5 * var(--ruimte));
   min-height: 560px; /* alles (film, routebalk, kaart, info en bediening) past in één scherm; alleen op hele lage schermen scrollen */
@@ -464,7 +464,7 @@ img {
 .paneel {
   position: relative;
   background: #fff;
-  border-radius: var(--radius);
+  border-radius: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   overflow: hidden;
   min-height: 0;
@@ -476,7 +476,7 @@ img {
   flex: 1 1 auto;
   min-height: 0;
   background: #111;
-  border-radius: var(--radius);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -526,7 +526,7 @@ img {
 
 .paneelkop--film {
   padding: 0.5em 0.9em;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
@@ -576,7 +576,7 @@ img {
 .paneelkop__jaar {
   flex: none;
   padding: 0.15em 0.55em;
-  border-radius: 3px;
+  border-radius: 0;
   background: var(--hua-rood);
   color: #fff;
   font-weight: 800;
@@ -628,7 +628,7 @@ img {
   width: 3.6em;
   height: 5.6em;
   border: 0;
-  border-radius: 10px;
+  border-radius: 0;
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
   display: flex;
@@ -680,7 +680,7 @@ img {
   gap: 0.5em;
   margin: 0;
   padding: 0.45em 1.1em;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(0, 0, 0, 0.72);
   color: #fff;
   font-size: 0.9em;
@@ -713,7 +713,7 @@ img {
 
 .film__terug span {
   padding: 0.35em 0.9em;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(0, 0, 0, 0.72);
 }
 
@@ -730,7 +730,7 @@ img {
   background: rgba(0, 0, 0, 0.62);
   color: #fff;
   padding: 0.35em 1em;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 1.6em;
   pointer-events: none;
 }
@@ -786,7 +786,7 @@ img {
   flex: none;
   position: relative;
   background: #fff;
-  border-radius: var(--radius);
+  border-radius: 0;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
   padding: 0.5em 2.4em 2.7em;
 }
@@ -805,7 +805,7 @@ img {
   height: 1.3em;
   cursor: pointer;
   touch-action: none;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .routebalk__spoor:focus-visible {
@@ -815,7 +815,7 @@ img {
 .routebalk__water {
   position: absolute;
   inset: 0.35em 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: repeating-linear-gradient(90deg, #9fcbc4 0 12px, #b6d9d3 12px 24px);
 }
 
@@ -824,7 +824,7 @@ img {
   left: 0;
   top: 0.35em;
   bottom: 0.35em;
-  border-radius: 999px;
+  border-radius: 0;
   background: var(--hua-rood);
 }
 
@@ -1016,7 +1016,7 @@ img {
   height: 2.6em;
   padding: 0 0.7em;
   border: 2px solid var(--grijs-rand);
-  border-radius: 6px;
+  border-radius: 0;
   background: rgba(255, 255, 255, 0.96);
   color: var(--tekst);
   font: 700 1.1em/1 var(--font);
@@ -1142,7 +1142,7 @@ img {
   color: var(--hua-groen-donker);
   background: rgba(255, 255, 255, 0.9);
   padding: 2px 6px;
-  border-radius: 3px;
+  border-radius: 0;
   border-left: 3px solid var(--hua-goud);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -1162,7 +1162,7 @@ img {
   width: 10px;
   height: 10px;
   margin-right: 6px;
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--hua-rood);
   vertical-align: -1px;
 }
@@ -1272,7 +1272,7 @@ img {
   margin: 0.4em 0 1em;
   padding: 0.7em 0.9em;
   border-left: 5px solid var(--hua-goud);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--hua-goud-licht);
 }
 
@@ -1319,7 +1319,7 @@ img {
   width: 100%;
   padding: 0;
   border: 1px solid var(--grijs-rand);
-  border-radius: 4px;
+  border-radius: 0;
   overflow: hidden;
   background: #fff;
   color: inherit;
@@ -1364,7 +1364,7 @@ img {
   justify-content: space-between;
   gap: 1em;
   padding: 0.5em 0.8em;
-  border-radius: var(--radius);
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
@@ -1390,7 +1390,7 @@ img {
   min-height: 2.8em;
   padding: 0 1em;
   border: 2px solid var(--grijs-rand);
-  border-radius: 999px;
+  border-radius: 0;
   background: #fff;
   color: var(--tekst);
   font: 700 0.9em var(--font);
@@ -1437,7 +1437,7 @@ img {
 .bknop__taal {
   padding: 0 0.3em;
   border: 2px solid currentColor;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 0.85em;
   font-weight: 800;
 }
@@ -1451,7 +1451,7 @@ img {
   min-height: 2.8em;
   padding: 0.7em 1.4em;
   border: 0;
-  border-radius: 6px;
+  border-radius: 0;
   font: 700 1em var(--font);
   cursor: pointer;
   text-decoration: none;
@@ -1489,7 +1489,7 @@ img {
   overflow: auto;
   overscroll-behavior: contain;
   padding: 1.6em 2em 1.8em;
-  border-radius: 10px;
+  border-radius: 0;
   background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
 }
@@ -1501,7 +1501,7 @@ img {
   width: 1.9em;
   height: 1.9em;
   border: 0;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: var(--tekst);
   font-size: 1.7em;
@@ -1550,7 +1550,7 @@ img {
   display: flex;
   overflow: hidden;
   border: 2px solid var(--hua-groen);
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .intro__taal button {
@@ -1596,7 +1596,7 @@ img {
   gap: 0.7em;
   align-items: center;
   padding: 0.6em 0.8em;
-  border-radius: 6px;
+  border-radius: 0;
   background: var(--grijs);
   line-height: 1.35;
 }
@@ -1607,7 +1607,7 @@ img {
   place-items: center;
   width: 2.4em;
   height: 2.4em;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--hua-groen);
 }
 
@@ -1814,7 +1814,7 @@ img {
   width: 2.4em;
   height: 2.4em;
   border: 2px solid #fff;
-  border-radius: 50%;
+  border-radius: 0;
   background: transparent;
   color: #fff;
   font-size: 1.6em;
@@ -1851,7 +1851,7 @@ img {
   gap: 0.8em;
   align-items: center;
   padding: 0.9em 2em;
-  border-radius: 999px;
+  border-radius: 0;
   background: rgba(215, 47, 25, 0.96);
   color: #fff;
   font-size: 1.5em;
@@ -2370,4 +2370,14 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Vierkante stijl: ook de kaartknoppen van Leaflet (+/−) en pop-ups zonder ronde hoeken */
+.leaflet-bar,
+.leaflet-bar a,
+.leaflet-bar a:first-child,
+.leaflet-bar a:last-child,
+.leaflet-popup-content-wrapper,
+.leaflet-tooltip {
+  border-radius: 0 !important;
 }

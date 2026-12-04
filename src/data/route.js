@@ -36,6 +36,5 @@ export const KAART_GRENZEN = [
 // Herkenningspunten op de kaart (alleen label, niet klikbaar).
 export const HERKENNINGSPUNTEN = [
   { naam: { nl: 'Domtoren', en: 'Dom Tower' }, lat: 52.090609, lng: 5.12132, soort: 'toren' },
-  { naam: { nl: 'Stadhuis', en: 'City Hall' }, lat: 52.091998, lng: 5.11961, soort: 'gebouw' },
   { naam: { nl: 'Het Utrechts Archief', en: 'Het Utrechts Archief' }, lat: 52.089056, lng: 5.12284, soort: 'hua' },
 ]

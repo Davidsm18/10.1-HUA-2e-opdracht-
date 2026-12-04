@@ -106,7 +106,7 @@ flowchart LR
 6. Omgekeerd: tikt een bezoeker op de route, dan wordt de plek geprojecteerd op de route en omgerekend naar een filmtijd.
 7. **Varen naar:** tik op een hotspot → de film spoelt in ±1 seconde met een easing-animatie naar `tAankomst` − 3 s (brug) of − 1 s (plek) (`fastSeek` waar
    mogelijk), de boot vaart mee en komt op de hotspot uit, daarna speelt de film verder.
-8. De film speelt vanzelf en staat op **herhalen** (`loop`); aan het eind begint de vaart opnieuw.
+8. De film start **niet** vanzelf (ook niet bij herladen of op het digibord), maar pas na ‘Start de vaartocht’ of een tik op de film. Hij staat op **herhalen** (`loop`); aan het eind begint de vaart opnieuw.
 
 ```mermaid
 sequenceDiagram
@@ -129,7 +129,7 @@ sequenceDiagram
 
 - **Indeling:** boven de film een titelbalk (titel van de app + ‘1929 · nu in beeld’), boven de kaart een titelbalk met uitleg en de knop *Kaart groot*.
   In de film en de kaart zelf staat geen tekst, alleen de bediening (pijlen, zoomen).
-- **Film:** speelt vanzelf en herhaalt; er zijn geen afspeelknoppen. **Tikken op de film** pauzeert (met de melding ‘Gepauzeerd – tik op de film om verder
+- **Film:** start pas na ‘Start de vaartocht’ of een tik op de film (melding ‘Tik op de film om de vaartocht te starten’) en herhaalt; er zijn geen afspeelknoppen. **Tikken op de film** pauzeert (met de melding ‘Gepauzeerd – tik op de film om verder
   te varen’) en laat weer verder varen; dit is nodig voor WCAG 2.2.2. **Vegen:** vooruit of terug varen (hele breedte = 45 s). **Pijlen:** vorige/volgende plek.
 - **Routebalk:** haltes aantikken of over de lijn slepen; toetsenbord: pijltjes, PageUp/PageDown, Home/End.
 - **Kaart:** punten en route aantikken; knijpen/slepen om te zoomen en schuiven; knoppen *Hele route* en *Volg de boot*. **Kaart groot:** de kaart vult de
@@ -157,7 +157,7 @@ sequenceDiagram
 | 1.4.3 Contrast | HUA-rood #d72f19 op wit 4,9:1, groen #247065 op wit 5,9:1, tekst #333 |
 | 1.4.4 / 1.4.10 Tekst vergroten, reflow | Relatieve eenheden, layout schuift onder elkaar op smalle schermen |
 | 2.1.1 Toetsenbord | Alles met toetsenbord bedienbaar, zichtbare focus, focus blijft in pop-ups (Escape sluit) |
-| 2.2.2 Pauzeren | De film start vanzelf maar is te pauzeren door erop te tikken (of spatiebalk); geluid is uit te zetten |
+| 2.2.2 Pauzeren | De film start niet vanzelf en is te pauzeren door erop te tikken (of spatiebalk); geluid is uit te zetten |
 | 2.3 / 2.3.3 Beweging | `prefers-reduced-motion`: geen animaties en geen ‘varen’-animatie |
 | 2.4.1 Blokken overslaan | Skiplink ‘Direct naar de vaartocht’ |
 | 2.5.5 / 2.5.8 Doelgrootte | Knoppen ≥ 44 px (op het digibord groter) |

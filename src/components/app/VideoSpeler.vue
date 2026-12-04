@@ -210,8 +210,8 @@ function toets(e) {
         class="film__pauze"
         role="status"
       >
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
-        {{ lang.t('video.gepauzeerd') }}
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path :d="speler.tijd < 0.5 ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z'" /></svg>
+        {{ speler.tijd < 0.5 ? lang.t('video.start') : lang.t('video.gepauzeerd') }}
       </p>
 
       <button v-if="ui.kaartGroot" type="button" class="film__terug" @click="ui.kaartGroot = false">

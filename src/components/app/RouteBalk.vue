@@ -145,7 +145,7 @@ function toets(e) {
       <div class="routebalk__boot" :style="{ left: pct(speler.tijd) }" aria-hidden="true">
         <svg viewBox="0 0 40 24" aria-hidden="true">
           <path d="M3 13h34l-5 7H8z" fill="#d72f19" stroke="#fff" stroke-width="2" stroke-linejoin="round" />
-          <rect x="15" y="6" width="10" height="7" rx="1.5" fill="#fff" stroke="#d72f19" stroke-width="1.6" />
+          <rect x="15" y="6" width="10" height="7" fill="#fff" stroke="#d72f19" stroke-width="1.6" />
         </svg>
       </div>
     </div>

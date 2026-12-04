@@ -104,5 +104,5 @@ export function maakKaart(el, opties = {}) {
 export const BOOT_SVG = `<svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" focusable="false">
   <circle cx="20" cy="20" r="18" fill="rgba(215,47,25,0.18)"/>
   <path d="M20 5 C25 11 26 18 26 24 L26 33 Q20 36 14 33 L14 24 C14 18 15 11 20 5 Z" fill="#d72f19" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
-  <rect x="17" y="19" width="6" height="7" rx="1.5" fill="#fff"/>
+  <rect x="17" y="19" width="6" height="7" fill="#fff"/>
 </svg>`

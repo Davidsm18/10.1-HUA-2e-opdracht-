@@ -52,7 +52,7 @@ function aanmelden() {
     melding.value =
       lang.current === 'en'
         ? 'Thank you! (Demo: this application does not store your email address. Sign up via hetutrechtsarchief.nl.)'
-        : 'Bedankt! (Demo: in deze applicatie wordt je e-mailadres niet opgeslagen. Aanmelden kan via hetutrechtsarchief.nl.)'
+        : 'Bedankt! (Demo: op deze website wordt je e-mailadres niet opgeslagen. Aanmelden kan via hetutrechtsarchief.nl.)'
     email.value = ''
   }
 }

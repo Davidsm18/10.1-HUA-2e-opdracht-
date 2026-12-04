@@ -14,7 +14,7 @@ een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van He
 
 | Eis of wens uit de opdracht | Hoe het is opgelost |
 | --- | --- |
-| Video in beeld, informatie bij punten langs de gracht | Film links (speelt vanzelf en herhaalt), infopaneel rechts verandert vanzelf per brug/plek |
+| Video in beeld, informatie bij punten langs de gracht | Film links (start na ‘Start de vaartocht’ of een tik op de film, en herhaalt), infopaneel rechts verandert vanzelf per brug/plek |
 | Interactieve kaart naast de video die live meeloopt | Eigen kaart (OpenStreetMap-data in HUA-stijl); boot vaart mee, gevaren stuk kleurt rood, kaart volgt de boot; knop ‘Kaart groot’ |
 | Info op basis van waar je vaart | De plek van elke hotspot bepaalt wanneer de informatie verschijnt (‘Je vaart naar …’ / ‘Je vaart nu langs …’) |
 | Punten op de kaart aanklikken om erheen te ‘varen’ (vooruit of terug) | Tik op een hotspot of op de route: de film spoelt zichtbaar vooruit/terug en de boot komt precies op de hotspot uit |

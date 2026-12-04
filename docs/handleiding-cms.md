@@ -46,7 +46,7 @@ Omdat de hotspots hun moment uit hun plek halen, schuiven de momenten van alle p
 
 - **Film** – het adres van het filmbestand. Laat dit staan, tenzij er een nieuwe film is.
 - **Digibord** – na hoeveel seconden zonder aanraking de app opnieuw begint. Hier staat ook de **link voor het digibord** (met `?kiosk=1`):
-  in die modus zijn de links naar de website verborgen en start de app vanzelf opnieuw.
+  in die modus zijn de links naar de website verborgen en begint de website vanzelf opnieuw (film staat dan stil op het begin).
 - **Teksten van de pop-ups** – de uitleg bij de start en de colofon (makers).
 
 ## Reservekopie

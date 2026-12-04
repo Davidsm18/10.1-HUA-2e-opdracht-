@@ -83,7 +83,7 @@ async function kopieer() {
       <div class="cms-field">
         <label for="video">Adres van de film</label>
         <input id="video" v-model="inst.videoUrl" type="text" aria-describedby="video-hulp" />
-        <span id="video-hulp" class="cms-hulp">Standaard: <code>/video/oudegracht-1929.mp4</code> (het bestand staat bij de app zelf).</span>
+        <span id="video-hulp" class="cms-hulp">Standaard: <code>/video/oudegracht-1929.mp4</code> (het bestand staat bij de website zelf).</span>
       </div>
       <div v-if="supabaseEnabled" class="cms-btn-row">
         <button type="button" class="cms-btn cms-btn--ghost" @click="videoVeld.click()">🎞 Andere film uploaden…</button>
@@ -97,7 +97,7 @@ async function kopieer() {
       <div class="cms-field" style="max-width: 320px">
         <label for="wacht">Terug naar de wachtstand na (seconden)</label>
         <input id="wacht" v-model.number="inst.inactiefSeconden" type="number" min="20" max="900" step="10" aria-describedby="wacht-hulp" />
-        <span id="wacht-hulp" class="cms-hulp">Als niemand het scherm zo lang aanraakt, begint de app opnieuw (alleen in kioskmodus).</span>
+        <span id="wacht-hulp" class="cms-hulp">Als niemand het scherm zo lang aanraakt, begint de website opnieuw (alleen in kioskmodus).</span>
       </div>
       <div class="cms-field">
         <span class="cms-label">Link voor het digibord (kioskmodus)</span>
@@ -105,7 +105,7 @@ async function kopieer() {
           <code>{{ kioskLink }}</code>
           <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="kopieer">{{ gekopieerd ? 'Gekopieerd ✓' : 'Kopieer link' }}</button>
         </div>
-        <span class="cms-hulp">In kioskmodus zijn de links naar de website verborgen en start de app vanzelf opnieuw na de wachttijd.</span>
+        <span class="cms-hulp">In kioskmodus zijn de links naar hetutrechtsarchief.nl verborgen en begint de website vanzelf opnieuw na de wachttijd.</span>
       </div>
     </section>
 
@@ -125,7 +125,7 @@ async function kopieer() {
           <textarea :id="`intro-tekst-${taal}`" v-model="inst.intro.tekst[taal]" rows="4"></textarea>
         </div>
         <div class="cms-field">
-          <label :for="`colofon-${taal}`">Colofon: over de applicatie</label>
+          <label :for="`colofon-${taal}`">Colofon: over de website</label>
           <textarea :id="`colofon-${taal}`" v-model="inst.colofon.tekst[taal]" rows="3"></textarea>
         </div>
       </div>

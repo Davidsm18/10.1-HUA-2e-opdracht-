@@ -34,7 +34,7 @@
 .cms-sidebar__brand img {
   width: 44px;
   height: 44px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .cms-sidebar__brand h1 {
@@ -63,7 +63,7 @@
   color: #fff;
   text-decoration: none;
   border: 0;
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   font: inherit;
   font-size: 0.95rem;
@@ -142,7 +142,7 @@
 
 .cms-topbar__mode {
   padding: 0.2rem 0.6rem;
-  border-radius: 12px;
+  border-radius: 0;
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -170,7 +170,7 @@
 .cms-panel {
   background: #fff;
   border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border-radius: 0;
   padding: 1.5rem;
   margin-bottom: 1.5rem;
 }
@@ -196,7 +196,7 @@
   gap: 0.4rem;
   min-height: 2.5rem;
   padding: 0.55rem 1.1rem;
-  border-radius: 4px;
+  border-radius: 0;
   border: none;
   font-size: 0.92rem;
   font-weight: 700;
@@ -291,7 +291,7 @@
 .cms-field select {
   padding: 0.55rem 0.75rem;
   border: 1px solid #949494;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 1rem;
   font-family: inherit;
   background: #fff;
@@ -454,7 +454,7 @@
 /* Meldingen */
 .cms-alert {
   padding: 0.75rem 1rem;
-  border-radius: 4px;
+  border-radius: 0;
   margin-bottom: 1rem;
   font-size: 0.95rem;
   line-height: 1.45;
@@ -483,7 +483,7 @@
 .cms-alert code {
   background: rgba(0, 0, 0, 0.06);
   padding: 0 0.25rem;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 /* Inloggen */
@@ -500,7 +500,7 @@
 .cms-login__card {
   background: #fff;
   padding: 2.5rem;
-  border-radius: 8px;
+  border-radius: 0;
   width: 100%;
   max-width: 440px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
@@ -531,7 +531,7 @@
   border-left: 3px solid var(--hua-goud);
   font-size: 0.85rem;
   color: #4d3b00;
-  border-radius: 4px;
+  border-radius: 0;
   line-height: 1.45;
 }
 
@@ -562,7 +562,7 @@
 /* Tijd kiezen */
 .cms-video {
   background: #111;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -587,7 +587,7 @@
   min-height: 2.2rem;
   padding: 0.3rem 0.7rem;
   border: 1px solid #666;
-  border-radius: 4px;
+  border-radius: 0;
   background: #333;
   color: #fff;
   font: 700 0.85rem var(--font);
@@ -639,7 +639,7 @@
   position: relative;
   height: 380px;
   border: 1px solid #ccc;
-  border-radius: 6px;
+  border-radius: 0;
   overflow: hidden;
   background: #f2ede3;
 }
@@ -692,7 +692,7 @@
   align-items: start;
   padding: 0.8rem;
   border: 1px solid #e0e0e0;
-  border-radius: 6px;
+  border-radius: 0;
   background: #fcfcfc;
 }
 
@@ -700,7 +700,7 @@
   width: 140px;
   height: 105px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0;
   background: #eee;
 }
 
@@ -740,7 +740,7 @@
   gap: 1rem;
   padding: 1rem;
   border: 2px dashed #c9c9c9;
-  border-radius: 6px;
+  border-radius: 0;
 }
 
 @media (max-width: 900px) {
@@ -775,7 +775,7 @@
   margin: 0 -0.2rem;
   background: #fff;
   border: 1px solid #e5e5e5;
-  border-radius: 6px;
+  border-radius: 0;
   box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
 }
 
@@ -805,7 +805,7 @@
 .cms-kiosklink code {
   padding: 0.4rem 0.6rem;
   background: #f2f2f2;
-  border-radius: 4px;
+  border-radius: 0;
   font-size: 0.95rem;
 }
 

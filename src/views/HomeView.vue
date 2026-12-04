@@ -64,8 +64,7 @@ watch(
 
 onMounted(async () => {
   await content.laad()
-  // De film speelt altijd vanzelf (zonder geluid van de film zelf) en begint na afloop opnieuw.
-  speler.speel()
+  // De film start niet vanzelf: pas na 'Start de vaartocht' of een tik op de film (ook op het digibord).
   if (ui.kiosk) {
     // Digibord: wachtstand die van een afstand uitnodigt.
     ui.wachtstand = true
@@ -99,8 +98,8 @@ useInactief(
     ui.sluitAlles()
     lang.zet('nl')
     geluid.stopEffect()
+    speler.pauzeer()
     speler.zoek(0)
-    speler.speel()
     ui.wachtstand = true
   },
 )

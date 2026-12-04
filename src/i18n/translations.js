@@ -45,6 +45,7 @@ export const translations = {
     video: {
       laden: 'De film wordt geladen…',
       gepauzeerd: 'Gepauzeerd – tik op de film om verder te varen',
+      start: 'Tik op de film om de vaartocht te starten',
       terugNaarFilm: 'Terug naar de film',
       fout: 'De film kan niet worden geladen.',
       foutUitleg: 'Controleer of het filmbestand in het CMS goed is ingesteld.',
@@ -80,7 +81,7 @@ export const translations = {
       geluidAan: 'Geluid aan',
       geluidUit: 'Geluid uit',
       uitleg: 'Uitleg',
-      colofon: 'Over deze app',
+      colofon: 'Over deze website',
       taal: 'English',
       taalKort: 'EN',
       volledigScherm: 'Volledig scherm',
@@ -102,12 +103,12 @@ export const translations = {
       sluitAria: 'Sluit uitleg',
     },
     colofon: {
-      titel: 'Over deze applicatie',
+      titel: 'Over deze website',
       overHua: 'Over Het Utrechts Archief',
       overHuaTekst:
         'Het Utrechts Archief is het geheugen van de stad en provincie Utrecht. Het archief bewaart documenten, foto’s, kaarten en films over de geschiedenis van Utrecht en zorgt ervoor dat deze bronnen voor iedereen beschikbaar zijn.',
       adres: 'Expo: Hamburgerstraat 28, Utrecht · Studiezaal: Alexander Numankade 199-201, Utrecht',
-      overApp: 'Over de applicatie',
+      overApp: 'Over de website',
       bronnen: 'Bronnen',
       bronFilm: 'Film: ‘Een vaart door de Utrechtsche grachten’, Polygoon Film Haarlem (1929), collectie Het Utrechts Archief.',
       bronBeeld: 'Foto’s en tekeningen: Het Utrechts Archief (maker en catalogusnummer staan bij elke afbeelding).',
@@ -180,6 +181,7 @@ export const translations = {
     video: {
       laden: 'Loading the film…',
       gepauzeerd: 'Paused – tap the film to sail on',
+      start: 'Tap the film to start the boat trip',
       terugNaarFilm: 'Back to the film',
       fout: 'The film could not be loaded.',
       foutUitleg: 'Please check that the film file is set correctly in the CMS.',
@@ -215,7 +217,7 @@ export const translations = {
       geluidAan: 'Sound on',
       geluidUit: 'Sound off',
       uitleg: 'How it works',
-      colofon: 'About this app',
+      colofon: 'About this website',
       taal: 'Nederlands',
       taalKort: 'NL',
       volledigScherm: 'Full screen',
@@ -237,12 +239,12 @@ export const translations = {
       sluitAria: 'Close explanation',
     },
     colofon: {
-      titel: 'About this application',
+      titel: 'About this website',
       overHua: 'About Het Utrechts Archief',
       overHuaTekst:
         'Het Utrechts Archief is the memory of the city and province of Utrecht. The archive keeps documents, photos, maps and films about the history of Utrecht and makes sure these sources are available to everyone.',
       adres: 'Expo: Hamburgerstraat 28, Utrecht · Reading room: Alexander Numankade 199-201, Utrecht',
-      overApp: 'About the application',
+      overApp: 'About the website',
       bronnen: 'Sources',
       bronFilm: "Film: 'Een vaart door de Utrechtsche grachten', Polygoon Film Haarlem (1929), collection of Het Utrechts Archief.",
       bronBeeld: 'Photos and drawings: Het Utrechts Archief (maker and catalogue number are shown with each image).',

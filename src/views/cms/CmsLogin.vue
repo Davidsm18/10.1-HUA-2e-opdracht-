@@ -51,7 +51,7 @@ async function submit() {
           <button type="submit" class="cms-btn cms-btn--primary" :disabled="auth.loading || !email || !password">
             {{ auth.loading ? 'Bezig…' : 'Inloggen' }}
           </button>
-          <RouterLink class="cms-btn cms-btn--ghost" :to="{ name: 'home' }">← Naar de app</RouterLink>
+          <RouterLink class="cms-btn cms-btn--ghost" :to="{ name: 'home' }">← Naar de website</RouterLink>
         </div>
       </form>
 

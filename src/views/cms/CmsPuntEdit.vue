@@ -142,7 +142,7 @@ async function opslaan() {
   }
   punt.value = JSON.parse(JSON.stringify(r.punt))
   origineel.value = JSON.stringify(punt.value)
-  melding.value = 'Opgeslagen! De wijziging is meteen te zien in de app.'
+  melding.value = 'Opgeslagen! De wijziging is meteen te zien op de website.'
   if (!props.id) {
     verlaatZonderVragen = true
     router.replace({ name: 'cms-punt-edit', params: { id: r.punt.id } })
@@ -198,7 +198,7 @@ function annuleren() {
         </div>
         <div class="cms-field">
           <span class="cms-label">Zichtbaarheid</span>
-          <label class="cms-check"><input v-model="punt.actief" type="checkbox" /> Tonen in de app</label>
+          <label class="cms-check"><input v-model="punt.actief" type="checkbox" /> Tonen op de website</label>
         </div>
       </div>
     </section>
@@ -206,7 +206,7 @@ function annuleren() {
     <!-- 2. Teksten -->
     <section class="cms-panel">
       <h2 class="cms-panel__title">2. Teksten</h2>
-      <p class="cms-panel__uitleg">Schrijf kort en duidelijk: de app is voor families met kinderen. De kijkvraag is een kleine opdracht om goed naar de film te kijken.</p>
+      <p class="cms-panel__uitleg">Schrijf kort en duidelijk: de website is voor families met kinderen. De kijkvraag is een kleine opdracht om goed naar de film te kijken.</p>
       <div class="cms-tabs" role="tablist" aria-label="Taal">
         <button id="tab-nl" type="button" class="cms-tab" role="tab" :aria-selected="taal === 'nl'" aria-controls="paneel-taal" @click="taal = 'nl'">Nederlands</button>
         <button id="tab-en" type="button" class="cms-tab" role="tab" :aria-selected="taal === 'en'" aria-controls="paneel-taal" @click="taal = 'en'">English</button>
@@ -240,7 +240,7 @@ function annuleren() {
     <section class="cms-panel">
       <h2 class="cms-panel__title">3. Plek op de kaart</h2>
       <p class="cms-panel__uitleg">
-        Zet de rode stip op de plek van het punt: tik op de kaart of sleep de stip. De app rekent zelf uit wanneer de boot daar in de
+        Zet de rode stip op de plek van het punt: tik op de kaart of sleep de stip. De website rekent zelf uit wanneer de boot daar in de
         film is. Bezoekers die het punt aantikken, varen er precies naartoe. Handig: spoel de film naar het goede moment en klik op
         <strong>Zet de stip op de plek van de boot</strong>.
       </p>

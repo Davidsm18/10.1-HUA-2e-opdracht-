@@ -126,3 +126,13 @@ tablet of groot touchscreen.
 | 39 | `npm run build` | Zonder fouten | ✅ |
 | 40 | PHP-versie `/api/hua-beeld` (voor Hostinger) | Zelfde antwoorden als de Node-versie; link van een andere website wordt geweigerd | ✅ (lokaal getest met PHP 8.5) |
 | 41 | Archieflink omzetten (test 20 opnieuw) | Foto en gegevens automatisch ingevuld | ❌ hetutrechtsarchief.nl geeft op dit moment foutcode 403 op automatische verzoeken (zowel Node- als PHP-versie). Het CMS toont dan de foutmelding van de server; foto’s toevoegen via **upload** blijft mogelijk. Bekijken na het online zetten. |
+
+## 6. Vijfde ronde (feedback van een vriend, 4 december 2026)
+
+| # | Feedback / test | Aanpassing | Resultaat |
+| --- | --- | --- | --- |
+| 42 | Het label ‘Stadhuis’ (stadhuis van nu) stond op de verkeerde plek op de kaart | Label weggehaald | ✅ niet meer op de kleine en de grote kaart |
+| 43 | Het is geen app maar een website | ‘App’ vervangen door ‘website’ in alle teksten op de site en in het CMS (‘Over deze website’, ‘Op de website’, ‘Bekijk de website’) | ✅ |
+| 44 | De film moet niet vanzelf starten als je de pagina herlaadt | Film staat stil op het begin, ook op het digibord; start na ‘Start de vaartocht’ of een tik op de film. Melding ‘Tik op de film om de vaartocht te starten’ | ✅ na herladen: film gepauzeerd op 0:00 |
+| 45 | Alles vierkant | Alle ronde hoeken weg (panelen, knoppen, pop-ups, foto’s, kaartknoppen, CMS); de genummerde punten (S, 1, 1a …) blijven rond | ✅ |
+| 46 | `npm run build` | Zonder fouten | ✅ |
