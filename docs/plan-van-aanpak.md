@@ -37,7 +37,7 @@ nieuwe ogen naar de Oudegracht laten kijken.
 
 ### Randvoorwaarden
 
-- Webtechniek (vrije keuze); wij kiezen Vue 3 + Vite, met Supabase als database en Vercel als hosting (zie technisch ontwerp).
+- Webtechniek (vrije keuze); wij kiezen Vue 3 + Vite, met Supabase als database en Hostinger als hosting (zie technisch ontwerp).
 - Touch-bediening op een groot digibord, géén mouseover; responsive voor andere schermen.
 - Huisstijl van hetutrechtsarchief.nl; header en footer van de HUA-site (overgenomen uit ons 6.1-project).
 - Teksten en beelden van HUA; kaartdata van OpenStreetMap (met bronvermelding).
@@ -55,7 +55,7 @@ nieuwe ogen naar de Oudegracht laten kijken.
 
 ### Takenbord
 
-Bijhouden in GitHub Projects of Trello met de kolommen *To do – Bezig – Testen – Klaar*. Startlijst:
+In plaats van een Trello-bord staat de planning met de status per taak in [planning.md](planning.md). Stand op 4 december 2026:
 
 - [x] Debriefing schrijven + vragen voor Ellen
 - [x] Film analyseren: wanneer vaart de boot onder welke brug door?
@@ -67,9 +67,10 @@ Bijhouden in GitHub Projects of Trello met de kolommen *To do – Bezig – Test
 - [x] Infopaneel met tekst, kijkvraag en foto’s + fotoviewer
 - [x] Uitleg-pop-up, colofon, NL/EN, geluid, wachtstand voor het digibord
 - [x] CMS: punten, teksten, tijden, kaartplek, foto’s, geluid, instellingen
-- [ ] Database (Supabase) koppelen en CMS-gebruiker aanmaken
-- [ ] Online zetten (Vercel) en testen op iPad, Android, Windows en het digibord
-- [ ] Gebruikerstest met families + resultaten verwerken
+- [ ] Database (Supabase) koppelen en CMS-gebruiker aanmaken (optioneel; CMS werkt nu in demo-modus)
+- [x] Klaarzetten voor Hostinger (`.htaccess`, PHP-versie van de serverfunctie)
+- [ ] Online zetten op Hostinger en testen op iPad, Android en Windows
+- [x] Gebruikerstest (Jan en Tom) + resultaten verwerken
 - [ ] Antwoorden van Ellen verwerken
 - [ ] Demonstratievideo opnemen
 - [ ] Presentatie maken en oefenen
@@ -78,11 +79,11 @@ Bijhouden in GitHub Projects of Trello met de kolommen *To do – Bezig – Test
 
 | Rol | Wie | Taken |
 | --- | --- | --- |
-| Front-end / interactie | [naam] | Film, kaart, routebalk, animaties, geluid |
-| Content / CMS | [naam] | Teksten, beelden, CMS, database |
-| Test en documentatie | [naam] | Testplan, gebruikerstest, documenten, presentatie |
+| Front-end / interactie | DavidSM | Film, kaart, routebalk, animaties, geluid |
+| Content / CMS | DavidSM | Teksten, beelden, CMS, database |
+| Test en documentatie | DavidSM | Testplan, gebruikerstest, documenten, presentatie |
 
-*(Werk je alleen? Dan vervul je alle rollen.)*
+*Team **de DSM** bestaat uit één persoon (DavidSM), die alle rollen vervult.*
 
 ## 6. Risico’s
 

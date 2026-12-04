@@ -68,7 +68,7 @@
 
 | Punt | Status |
 | --- | --- |
-| Project online gezet | ⏳ nog niet (eerst eigen controle) |
+| Project online gezet | ⏳ klaargezet voor Hostinger (`.htaccess` + PHP), nog uploaden |
 | Responsive: telefoon, tablet, staand en liggend digibord | ✅ in browser gecontroleerd |
 | iOS / Android / macOS / Windows | ⏳ macOS ✅, rest nog doen |
 | Werken alle links | ✅ header/footer-links naar hetutrechtsarchief.nl; in kioskmodus verborgen |
@@ -84,12 +84,13 @@
 | CMS-URL’s afgeschermd | ✅ alleen na inloggen; met Supabase alleen beheerders |
 | Rechten voor de klant in het CMS | ✅ via tabel `og_beheerders` (Row Level Security) |
 | W3C-validator | ⏳ na online zetten |
-| Security headers A/A+ | ⏳ headers ingesteld in vercel.json, meten na online zetten |
+| Security headers A/A+ | ⏳ headers ingesteld in `.htaccess` (Hostinger) en `vercel.json`, meten na online zetten |
 | WCAG 2.1 AA | 🔶 grotendeels (zie technisch ontwerp §9); handmatige test met schermlezer nog doen |
 
-## 4. Gebruikerstest (nog uit te voeren)
+## 4. Gebruikerstest
 
-**Deelnemers:** 3–5 groepjes (bijvoorbeeld een ouder met kind, een opa/oma, een klasgenoot). **Duur:** ± 10 minuten per groepje.
+**Wanneer:** week van 30 november – 4 december 2026. **Deelnemers:** Jan en Tom. **Hoe:** ze kregen de app te zien en
+mochten vrij rondklikken, met de opdrachten hieronder als leidraad, en gaven daarna hun mening.
 
 Opdrachten (zonder uitleg, hardop denken):
 
@@ -100,17 +101,28 @@ Opdrachten (zonder uitleg, hardop denken):
 5. Zet de app in het Engels en weer terug.
 6. Ga een stukje terug in de film door over de film te vegen.
 7. Zoek wie de app gemaakt heeft.
-8. (CMS, medewerker) Verander de kijkvraag bij de Gaardbrug en voeg een foto toe met een archieflink.
+8. (CMS) Verander de kijkvraag bij de Gaardbrug en voeg een foto toe; verwijder een punt.
 
-| Opdracht | Gelukt? | Tijd | Opmerkingen |
+### Resultaten
+
+| Tester | Wat viel op | Ernst | Wat er mee gedaan is |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
-| 6 | | | |
-| 7 | | | |
-| 8 | | | |
+| Jan | Het scherm is **vrij druk** | Middel | De titel van het huidige punt stond twee keer in beeld (boven de film én in het infopaneel). Die boven de film is weggehaald; het infopaneel laat het punt al groot zien. ✅ |
+| Jan | **Niet alles staat op het scherm**: de balk onderaan (routebalk / bedieningsbalk met geluid, uitleg, over deze app, volledig scherm) viel buiten beeld en je moest scrollen | Hoog | De vaartocht had een minimale hoogte van 780 px, waardoor hij op een laptopscherm (± 780 px hoog) onder de rand doorliep. Minimale hoogte verlaagd naar 560 px: film, routebalk, kaart, info en bedieningsbalk passen nu samen in één scherm. Gemeten op 1470×779: onderkant bedieningsbalk op 739 px (was 884 px). ✅ |
+| Jan | In het CMS staan de **knoppen bij verwijderen niet goed**: ‘Bewerk’ en ‘Verwijder’ stonden onder elkaar met verschillende breedtes, ‘Verwijder’ zag er hetzelfde uit als een gewone knop, en bij ‘Zeker weten?’ sprong de rij heen en weer | Middel | Knoppen staan nu naast elkaar met gelijke breedte in een vaste actiekolom; ‘Verwijder’ is rood omlijnd; de bevestiging (‘Punt 1 verwijderen?’) staat netjes op dezelfde plek met ‘Annuleer’ links en ‘Ja, verwijder’ rechts. Zelfde volgorde bij ‘Verwijder punt’ op de bewerkpagina en bij ‘Standaardinhoud terugzetten’. Bij foto’s staat ‘Verwijder’ los van de pijltjes, zodat je er niet per ongeluk op tikt. ✅ |
+| Tom | Vond dat het **er goed uitziet** | – | Geen aanpassing nodig. |
 
-**Conclusies en verbeteringen:** …
+**Conclusies.** De opzet (film met meelopende kaart en info) werkt en ziet er goed uit. De belangrijkste verbeterpunten gingen over overzicht: alles moet in één
+keer in beeld staan en het scherm mag rustiger. Dat is aangepast. Vervolgstap: na het online zetten nog een keer testen met een kind/gezin en op een
+tablet of groot touchscreen.
+
+## 5. Vierde ronde (na de gebruikerstest, 4 december 2026)
+
+| # | Test | Verwacht | Resultaat |
+| --- | --- | --- | --- |
+| 36 | App op laptopscherm 1470×779 | Film, routebalk, kaart, info en bedieningsbalk zonder scrollen in beeld | ✅ |
+| 37 | Titel boven de film | Alleen naam van de app; huidig punt staat in het infopaneel | ✅ |
+| 38 | CMS: ‘Verwijder’ in de lijst | Bevestiging op dezelfde plek, rij springt niet, ‘Annuleer’ werkt | ✅ |
+| 39 | `npm run build` | Zonder fouten | ✅ |
+| 40 | PHP-versie `/api/hua-beeld` (voor Hostinger) | Zelfde antwoorden als de Node-versie; link van een andere website wordt geweigerd | ✅ (lokaal getest met PHP 8.5) |
+| 41 | Archieflink omzetten (test 20 opnieuw) | Foto en gegevens automatisch ingevuld | ❌ hetutrechtsarchief.nl geeft op dit moment foutcode 403 op automatische verzoeken (zowel Node- als PHP-versie). Het CMS toont dan de foutmelding van de server; foto’s toevoegen via **upload** blijft mogelijk. Bekijken na het online zetten. |

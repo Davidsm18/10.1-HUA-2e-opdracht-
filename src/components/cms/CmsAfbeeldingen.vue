@@ -119,7 +119,7 @@ async function kiesBestand(e) {
         <div class="cms-afb__knoppen">
           <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" :disabled="i === 0" :aria-label="`Afbeelding ${i + 1} naar voren`" @click="verplaats(i, -1)">▲</button>
           <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" :disabled="i === modelValue.length - 1" :aria-label="`Afbeelding ${i + 1} naar achteren`" @click="verplaats(i, 1)">▼</button>
-          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="verwijder(i)">Verwijder<span class="sr-only"> afbeelding {{ i + 1 }}</span></button>
+          <button type="button" class="cms-btn cms-btn--verwijder cms-btn--klein cms-afb__verwijder" @click="verwijder(i)">Verwijder<span class="sr-only"> afbeelding {{ i + 1 }}</span></button>
         </div>
       </li>
     </ul>

@@ -8,7 +8,7 @@
 | --- | --- |
 | **Opdrachtgever** | Het Utrechts Archief (HUA), Hamburgerstraat 28, Utrecht |
 | **Contactpersoon** | Ellen Blom, educator |
-| **Opdrachtnemer** | [teamnaam] – studenten Webdevelopment, Grafisch Lyceum Utrecht |
+| **Opdrachtnemer** | Team **de DSM** (DavidSM, werkt alleen) – student Webdevelopment, Grafisch Lyceum Utrecht |
 | **Gesprek** | Woensdag 11 november 2026, 13:15, toelichting op school (vragen en antwoorden staan in de modulepagina) |
 | **Oplevering** | Maandag 7 december 2026, 10:00–12:00, presentatie voor een jury in het auditorium van HUA |
 

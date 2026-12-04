@@ -125,11 +125,6 @@ useInactief(
             <p class="paneelkop__sub">{{ lang.t('app.ondertitel') }}</p>
           </div>
         </div>
-        <p v-if="huidigPunt" class="paneelkop__nu">
-          <span class="paneelkop__jaar">1929</span>
-          <span class="paneelkop__code" :class="`is-${huidigPunt.type}`" aria-hidden="true">{{ huidigPunt.code }}</span>
-          <span class="paneelkop__titel">{{ tekst(huidigPunt.titel, lang.current) }}</span>
-        </p>
       </header>
       <VideoSpeler :punt="huidigPunt" />
       <RouteBalk :punt="huidigPunt" />

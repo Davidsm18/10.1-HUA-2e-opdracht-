@@ -3,6 +3,9 @@
 Interactieve webapplicatie voor de tentoonstelling **‘Ontmoet de Oudegracht’** van Het Utrechts Archief (maart 2027, 900 jaar Oudegracht).
 Schoolproject module 10.1 / 6.1 Webdevelopment, Grafisch Lyceum Utrecht (2026-2027).
 
+**Team:** de DSM – DavidSM (werkt alleen)
+**Online:** *volgt (Hostinger)* · **Repository:** <https://github.com/Davidsm18/10.1-HUA-2e-opdracht->
+
 Bezoekers varen mee met een film uit 1929 (Polygoon, *Een vaart door de Utrechtsche grachten*). Naast de film loopt een kaart live mee:
 een bootje vaart over de Oudegracht van de Hamburgerbrug/Gaardbrug tot onder de Stadhuisbrug. Bij elke brug en plek verschijnen tekst,
 een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van Het Utrechts Archief.
@@ -26,6 +29,20 @@ een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van He
 | Mini-map / waar ben je | Routebalk onder de film met alle haltes en het bootje |
 | Beheer zonder technische kennis (CMS) | CMS op `/cms`: punten, teksten, tijden, kaartplek, foto's, geluid, instellingen |
 
+## Opleverdocumenten
+
+| Onderdeel | Bestand |
+| --- | --- |
+| Debriefing | [docs/debriefing.md](docs/debriefing.md) |
+| Technisch ontwerp | [docs/technisch-ontwerp.md](docs/technisch-ontwerp.md) |
+| Plan van aanpak | [docs/plan-van-aanpak.md](docs/plan-van-aanpak.md) |
+| Planning | [docs/planning.md](docs/planning.md) |
+| Offerte | [docs/offerte.md](docs/offerte.md) |
+| Logboek | [docs/logboek.md](docs/logboek.md) + de commits |
+| Testrapport | [docs/testrapport.md](docs/testrapport.md) |
+| Handleiding CMS | [docs/handleiding-cms.md](docs/handleiding-cms.md) |
+| Demonstratievideo | *volgt* (draaiboek: [docs/demo-draaiboek.md](docs/demo-draaiboek.md)) |
+
 ## Starten (op je eigen computer)
 
 Nodig: [Node.js](https://nodejs.org) 18 of nieuwer.
@@ -42,13 +59,15 @@ npm run build    # maakt de online-versie in de map dist/
   - Zonder database draait het CMS in **demo-modus** (inloggen met `admin@hua.nl` / `admin123`, wijzigingen alleen in je eigen browser).
   - Met Supabase: zie [docs/supabase-koppelen.md](docs/supabase-koppelen.md).
 
+Online zetten op Hostinger: zie [docs/hostinger-online-zetten.md](docs/hostinger-online-zetten.md).
+
 De film staat in `public/video/oudegracht-1929.mp4` (fragment uit de collectie van Het Utrechts Archief, aangeleverd via de opdracht).
 
 ## Mappen
 
 ```
 ├── README.md
-├── docs/                    documentatie (debriefing, PvA, TO, offerte, testrapport, logboek, handleidingen)
+├── docs/                    documentatie (debriefing, PvA, planning, TO, offerte, testrapport, logboek, handleidingen)
 ├── src/                     broncode (Vue 3)
 │   ├── components/app/      onderdelen van de vaartocht (film, kaart, routebalk, info, pop-ups)
 │   ├── components/cms/      onderdelen van het CMS
@@ -59,14 +78,16 @@ De film staat in `public/video/oudegracht-1929.mp4` (fragment uit de collectie v
 │   ├── stores/              gedeelde toestand (Pinia): inhoud, speler, taal, interface, inloggen
 │   └── views/               pagina's (app en CMS)
 ├── public/                  film, kaartdata, logo's
-├── api/                     serverfunctie die een archieflink omzet naar foto + gegevens (Vercel)
+├── api/                     serverfunctie die een archieflink omzet naar foto + gegevens (Node: Vercel en npm run dev)
+├── public/.htaccess         instellingen voor Hostinger (adressen, https, headers)
+├── public/api/hua-beeld.php dezelfde serverfunctie in PHP, voor Hostinger
 ├── scripts/maak-kaart.mjs   maakt de kaart uit OpenStreetMap-data
 └── supabase/setup.sql       database-opzet (tabellen + beveiliging)
 ```
 
 ## Techniek
 
-Vue 3 + Vite, Pinia, Vue Router, Leaflet (kaart), Web Audio API (geluid), Supabase (database, inloggen en opslag; optioneel), Vercel (hosting).
+Vue 3 + Vite, Pinia, Vue Router, Leaflet (kaart), Web Audio API (geluid), Supabase (database, inloggen en opslag; optioneel), Hostinger (hosting; werkt ook op Vercel).
 Zie [docs/technisch-ontwerp.md](docs/technisch-ontwerp.md).
 
 ## Bronnen en rechten

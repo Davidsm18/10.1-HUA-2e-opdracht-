@@ -138,7 +138,7 @@ async function importeer(e) {
               <th scope="col">Foto’s</th>
               <th scope="col">Geluid</th>
               <th scope="col">In de app</th>
-              <th scope="col">Acties</th>
+              <th scope="col" class="cms-acties">Acties</th>
             </tr>
           </thead>
           <tbody>
@@ -163,15 +163,17 @@ async function importeer(e) {
                   <span>{{ p.actief === false ? 'Verborgen' : 'Zichtbaar' }}</span>
                 </label>
               </td>
-              <td>
-                <div v-if="teVerwijderen === p.id" class="cms-bevestig" role="alert">
-                  Zeker weten?
-                  <button type="button" class="cms-btn cms-btn--danger cms-btn--klein" @click="verwijder(p)">Ja, verwijder</button>
-                  <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="teVerwijderen = null">Annuleer</button>
+              <td class="cms-acties">
+                <div v-if="teVerwijderen === p.id" class="cms-bevestig cms-bevestig--rij" role="alert">
+                  <span class="cms-bevestig__vraag">Punt {{ p.code }} verwijderen?</span>
+                  <div class="cms-acties__knoppen">
+                    <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="teVerwijderen = null">Annuleer</button>
+                    <button type="button" class="cms-btn cms-btn--danger cms-btn--klein" @click="verwijder(p)">Ja, verwijder</button>
+                  </div>
                 </div>
-                <div v-else class="cms-btn-row">
+                <div v-else class="cms-acties__knoppen">
                   <button type="button" class="cms-btn cms-btn--secondary cms-btn--klein" @click="bewerken(p)">Bewerk<span class="sr-only"> {{ p.code }}</span></button>
-                  <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" :disabled="bezig" @click="teVerwijderen = p.id">Verwijder<span class="sr-only"> {{ p.code }}</span></button>
+                  <button type="button" class="cms-btn cms-btn--verwijder cms-btn--klein" :disabled="bezig" @click="teVerwijderen = p.id">Verwijder<span class="sr-only"> {{ p.code }}</span></button>
                 </div>
               </td>
             </tr>
@@ -194,8 +196,8 @@ async function importeer(e) {
         </template>
         <div v-else class="cms-bevestig" role="alert">
           Alle wijzigingen gaan verloren. Doorgaan?
-          <button type="button" class="cms-btn cms-btn--danger cms-btn--klein" @click="herstel">Ja, terugzetten</button>
           <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="herstelVragen = false">Annuleer</button>
+          <button type="button" class="cms-btn cms-btn--danger cms-btn--klein" @click="herstel">Ja, terugzetten</button>
         </div>
       </div>
     </section>

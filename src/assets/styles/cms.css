@@ -227,6 +227,18 @@
   color: #fff;
 }
 
+/* Verwijderknop: rood omlijnd, zodat hij herkenbaar is maar niet opvalt als de hoofdactie */
+.cms-btn--verwijder {
+  background: #fff;
+  color: #a82214;
+  border: 1px solid #a82214;
+}
+
+.cms-btn--verwijder:hover {
+  background: #fbeceb;
+  opacity: 1;
+}
+
 .cms-btn--klein {
   min-height: 2.1rem;
   padding: 0.35rem 0.7rem;
@@ -404,6 +416,29 @@
   background: #fff;
   color: var(--hua-groen-donker);
   border: 2px solid var(--hua-groen);
+}
+
+/* Actiekolom in de tabel: vaste breedte, knoppen naast elkaar, rechts uitgelijnd */
+.cms-table .cms-acties {
+  width: 13.5rem;
+  text-align: right;
+}
+
+.cms-acties__knoppen {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.cms-acties__knoppen .cms-btn {
+  min-width: 5.6rem;
+}
+
+.cms-bevestig--rij {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
 }
 
 .cms-bevestig {
@@ -679,6 +714,11 @@
   gap: 0.3rem;
 }
 
+/* Verwijderen staat los van de volgorde-pijlen, zodat je er niet per ongeluk op tikt */
+.cms-afb__verwijder {
+  margin-top: 0.8rem;
+}
+
 @media (max-width: 800px) {
   .cms-afb {
     grid-template-columns: 1fr;
@@ -686,6 +726,11 @@
 
   .cms-afb__knoppen {
     flex-direction: row;
+  }
+
+  .cms-afb__verwijder {
+    margin-top: 0;
+    margin-left: auto;
   }
 }
 

@@ -14,7 +14,7 @@ toegankelijkheid, beveiliging, hosting en onderhoud.
 | --- | --- |
 | Browsers | Laatste versies van Chrome, Edge, Firefox en Safari (desktop, iPad, Android) |
 | Digibord | Chrome of Edge in volledig scherm/kioskmodus, liggend of staand, touch |
-| Server | Statische hosting (Vercel) + één kleine serverfunctie (`/api/hua-beeld`). Geen PHP of Node-server nodig om de app te draaien |
+| Server | Statische hosting op **Hostinger** (Apache) + één klein PHP-script (`/api/hua-beeld`). Werkt ook op Vercel (zelfde functie in Node, `api/`) |
 | Database | Supabase (PostgreSQL + Auth + Storage); optioneel: zonder database draait de app op de standaardinhoud |
 | Ontwikkelen | Node.js 18+, `npm install`, `npm run dev` |
 
@@ -26,9 +26,9 @@ flowchart LR
     App[Vue 3-app\nvaartocht]:::app
     CMS[Vue 3-app\nCMS op /cms]:::app
   end
-  subgraph Vercel
+  subgraph Hostinger [Hostinger webhosting]
     Static[(Statische bestanden\nfilm, kaart, logo's, JS/CSS)]
-    API[/api/hua-beeld\nserverfunctie/]
+    API[/api/hua-beeld\nPHP-script/]
   end
   Supa[(Supabase\nPostgres + Auth + Storage)]
   IIIF[(Beeldbank HUA\nIIIF-afbeeldingen)]
@@ -49,7 +49,7 @@ flowchart LR
 - **Afbeeldingen:** rechtstreeks uit de beeldbank van HUA via IIIF (`images.memorix.nl/utr/iiif/{id}/full/!{w},{h}/0/default.jpg`), in het formaat dat nodig is
   (thumbnail of groot).
 - **Geluid:** gemaakt met de Web Audio API (geen geluidsbestanden, geen muziek).
-- **Backend:** Supabase (database, inloggen, opslag) + één Vercel-serverfunctie die een archieflink omzet naar beeld-ID en gegevens (alleen voor
+- **Backend:** Supabase (database, inloggen, opslag) + één klein serverscript (PHP op Hostinger, Node op Vercel/lokaal) dat een archieflink omzet naar beeld-ID en gegevens (alleen voor
   hetutrechtsarchief.nl, dus geen open proxy).
 
 ## 4. Onderdelen (componenten)
@@ -170,11 +170,12 @@ sequenceDiagram
 - **CMS-routes** zijn afgeschermd (router-guard + inloggen via Supabase Auth). Demo-modus alleen als er geen database is gekoppeld.
 - **Serverfunctie** accepteert alleen links van hetutrechtsarchief.nl (geen open proxy), met time-out.
 - **Invoer:** Vue escapet alle tekst; in kaartlabels wordt HTML ge-escaped. Uploads: alleen afbeeldingen, max. 15 MB, worden verkleind.
-- **HTTP-headers** (vercel.json): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`.
+- **HTTP-headers** (`public/.htaccess` op Hostinger, `vercel.json` op Vercel): `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`.
 
 ## 11. Hosting, onderhoud en uitbreiden
 
-- Hosting op Vercel (gratis voor dit gebruik); bij een nieuwe versie bouwt Vercel automatisch vanuit Git.
+- Hosting op Hostinger: `npm run build` maakt de map `dist/`, die wordt naar `public_html` geüpload (zie [hostinger-online-zetten.md](hostinger-online-zetten.md)).
+  `public/.htaccess` zorgt dat adressen als `/cms` werken, dwingt https af en zet de beveiligingsheaders. De app kan ook zonder aanpassingen op Vercel.
 - Inhoud wijzigen kan volledig in het CMS (punten, teksten, tijden, foto’s, geluid, film-adres, wachttijd). Reservekopie via *Download inhoud (JSON)*.
 - Langere film (tot de Bezembrug)? Route verlengen in `src/data/route.js`, ijkpunten en punten toevoegen in het CMS.
 - Kaart opnieuw maken: `npm run kaart`.

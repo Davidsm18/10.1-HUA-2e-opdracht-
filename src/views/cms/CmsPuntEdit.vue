@@ -314,11 +314,11 @@ function annuleren() {
       <span v-if="gewijzigd" class="cms-hulp">Niet-opgeslagen wijzigingen</span>
       <span class="cms-opslaanbalk__ruimte"></span>
       <template v-if="punt.id">
-        <button v-if="!verwijderVragen" type="button" class="cms-btn cms-btn--ghost" @click="verwijderVragen = true">Verwijder punt</button>
+        <button v-if="!verwijderVragen" type="button" class="cms-btn cms-btn--verwijder" @click="verwijderVragen = true">Verwijder punt</button>
         <div v-else class="cms-bevestig" role="alert">
           Punt echt verwijderen?
-          <button type="button" class="cms-btn cms-btn--danger cms-btn--klein" @click="verwijder">Ja, verwijder</button>
-          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="verwijderVragen = false">Annuleer</button>
+          <button type="button" class="cms-btn cms-btn--ghost" @click="verwijderVragen = false">Annuleer</button>
+          <button type="button" class="cms-btn cms-btn--danger" @click="verwijder">Ja, verwijder</button>
         </div>
       </template>
     </div>

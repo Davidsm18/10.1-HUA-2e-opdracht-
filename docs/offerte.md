@@ -1,14 +1,14 @@
 # Offerte – Ontmoet de Oudegracht
 
-**[Teamnaam]**
-Studenten Webdevelopment, Grafisch Lyceum Utrecht
+**Team de DSM**
+DavidSM, student Webdevelopment, Grafisch Lyceum Utrecht
 
 Het Utrechts Archief
 T.a.v. mevrouw E. Blom, educator
 Hamburgerstraat 28
 3512 NS Utrecht
 
-Utrecht, [datum]
+Utrecht, 20 november 2026
 Offertenummer: OG-2026-01
 Betreft: interactieve webapplicatie ‘Ontmoet de Oudegracht’
 
@@ -43,8 +43,9 @@ Met het bijbehorende CMS beheren uw medewerkers zelf de teksten, beelden, tijden
 | 21% btw | € 1.201,20 |
 | **Totaal inclusief btw** | **€ 6.921,20** |
 
-**Niet inbegrepen:** de digibord-hardware, licenties voor lettertypen, en hosting na de tentoonstelling. Hosting op Vercel en Supabase is voor dit gebruik
-gratis; bij intensiever gebruik kost dit ongeveer € 20–25 per maand per dienst.
+**Niet inbegrepen:** de digibord-hardware, licenties voor lettertypen, en hosting na de tentoonstelling. De app draait tijdens het project op een
+bestaand Hostinger-pakket van de opdrachtnemer; Supabase (database) is voor dit gebruik gratis. Voor eigen hosting na de tentoonstelling rekent u op
+ongeveer € 3–10 per maand (gedeelde webhosting) en € 0–25 per maand voor Supabase bij intensiever gebruik.
 
 ## Planning
 
@@ -67,7 +68,7 @@ Wij kijken uit naar de samenwerking. Heeft u vragen, dan horen wij het graag.
 
 Met vriendelijke groet,
 
-[Naam / namen]
-[Teamnaam]
+DavidSM
+Team de DSM
 
 Voor akkoord: ______________________ (Het Utrechts Archief) Datum: ____________
