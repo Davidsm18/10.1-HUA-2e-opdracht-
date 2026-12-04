@@ -41,7 +41,7 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 | 18 | Feedback verwerken: alles in één scherm, rustiger, CMS-verwijderknoppen | week 4 | 4 dec | ✅ |
 | 19 | Planning, logboek en testrapport bijwerken; teamnaam in documenten | week 4 | 4 dec | ✅ |
 | 20 | Klaarzetten voor Hostinger (`.htaccess`, PHP-script voor archieflinks) | week 4 | 4 dec | ✅ |
-| 21 | Online zetten op Hostinger en online testen (laadtijd, headers, W3C) | week 4 | | ⏳ |
+| 21 | Online zetten op Hostinger en online testen | week 4 | 4 dec | ✅ |
 | 22 | Testen op iPad, Android en Windows | week 4 | | ⏳ |
 | 23 | Database (Supabase) koppelen | week 4 | | ⏳ optioneel |
 | 24 | **Demonstratievideo** opnemen (app + CMS), zie [demo-draaiboek.md](demo-draaiboek.md) | week 4 | | ⏳ |
@@ -50,8 +50,8 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 
 ## Nog te doen vóór maandag 7 december
 
-1. Site online zetten op Hostinger ([handleiding](hostinger-online-zetten.md)) en de link in de README zetten.
-2. Online testen: laadtijd, securityheaders.com, W3C-validator, op een telefoon/tablet.
+1. ~~Site online zetten~~ ✅ staat op <https://timely-khaki-rail-55.hostingersite.com>
+2. Nog testen op een telefoon/tablet; score op securityheaders.com en W3C-validator.
 3. Demonstratievideo opnemen (± 3 minuten, app én CMS).
 4. Presentatie maken en oefenen.
 

@@ -4,7 +4,7 @@ Interactieve webapplicatie voor de tentoonstelling **‘Ontmoet de Oudegracht’
 Schoolproject module 10.1 / 6.1 Webdevelopment, Grafisch Lyceum Utrecht (2026-2027).
 
 **Team:** de DSM – DavidSM (werkt alleen)
-**Online:** *volgt (Hostinger)* · **Repository:** <https://github.com/Davidsm18/10.1-HUA-2e-opdracht->
+**Online:** <https://timely-khaki-rail-55.hostingersite.com> (CMS: <https://timely-khaki-rail-55.hostingersite.com/cms>, digibord: <https://timely-khaki-rail-55.hostingersite.com/?kiosk=1>) · **Repository:** <https://github.com/Davidsm18/10.1-HUA-2e-opdracht->
 
 Bezoekers varen mee met een film uit 1929 (Polygoon, *Een vaart door de Utrechtsche grachten*). Naast de film loopt een kaart live mee:
 een bootje vaart over de Oudegracht van de Hamburgerbrug/Gaardbrug tot onder de Stadhuisbrug. Bij elke brug en plek verschijnen tekst,

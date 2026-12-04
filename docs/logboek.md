@@ -25,3 +25,4 @@
 | vr 4 dec 2026 | Klaargezet voor Hostinger: `.htaccess` (adressen, https, beveiligingsheaders) en PHP-versie van de serverfunctie. Planning, testrapport en logboek bijgewerkt, teamnaam in alle documenten. Repository naar GitHub gepusht | Online zetten, demonstratievideo |
 | vr 4 dec 2026 | Feedback van een vriend verwerkt: label ‘Stadhuis’ van de kaart, ‘app’ → ‘website’ in alle teksten, film start niet meer vanzelf (ook niet op het digibord), alles met vierkante hoeken (genummerde punten blijven rond) | Online zetten, demonstratievideo |
 | vr 4 dec 2026 | Emoji’s weggehaald uit de website en het CMS (footer-iconen en vooruit/terug-symbolen vervangen door eenvoudige SVG-iconen) | |
+| vr 4 dec 2026 | Website online gezet op Hostinger (https://timely-khaki-rail-55.hostingersite.com); online getest: alle pagina’s, https, headers, film en archieflinks werken | Demonstratievideo |

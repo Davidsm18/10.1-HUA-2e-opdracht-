@@ -69,7 +69,8 @@ In plaats van een Trello-bord staat de planning met de status per taak in [plann
 - [x] CMS: punten, teksten, tijden, kaartplek, foto’s, geluid, instellingen
 - [ ] Database (Supabase) koppelen en CMS-gebruiker aanmaken (optioneel; CMS werkt nu in demo-modus)
 - [x] Klaarzetten voor Hostinger (`.htaccess`, PHP-versie van de serverfunctie)
-- [ ] Online zetten op Hostinger en testen op iPad, Android en Windows
+- [x] Online zetten op Hostinger
+- [ ] Testen op iPad, Android en Windows
 - [x] Gebruikerstest (Jan en Tom) + resultaten verwerken
 - [ ] Antwoorden van Ellen verwerken
 - [ ] Demonstratievideo opnemen

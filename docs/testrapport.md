@@ -68,7 +68,7 @@
 
 | Punt | Status |
 | --- | --- |
-| Project online gezet | ⏳ klaargezet voor Hostinger (`.htaccess` + PHP), nog uploaden |
+| Project online gezet | ✅ https://timely-khaki-rail-55.hostingersite.com (Hostinger, 4 dec 2026) |
 | Responsive: telefoon, tablet, staand en liggend digibord | ✅ in browser gecontroleerd |
 | iOS / Android / macOS / Windows | ⏳ macOS ✅, rest nog doen |
 | Werken alle links | ✅ header/footer-links naar hetutrechtsarchief.nl; in kioskmodus verborgen |
@@ -84,7 +84,7 @@
 | CMS-URL’s afgeschermd | ✅ alleen na inloggen; met Supabase alleen beheerders |
 | Rechten voor de klant in het CMS | ✅ via tabel `og_beheerders` (Row Level Security) |
 | W3C-validator | ⏳ na online zetten |
-| Security headers A/A+ | ⏳ headers ingesteld in `.htaccess` (Hostinger) en `vercel.json`, meten na online zetten |
+| Security headers A/A+ | 🔶 alle headers online aanwezig (X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, HSTS); score nog meten op securityheaders.com |
 | WCAG 2.1 AA | 🔶 grotendeels (zie technisch ontwerp §9); handmatige test met schermlezer nog doen |
 
 ## 4. Gebruikerstest
@@ -136,3 +136,18 @@ tablet of groot touchscreen.
 | 44 | De film moet niet vanzelf starten als je de pagina herlaadt | Film staat stil op het begin, ook op het digibord; start na ‘Start de vaartocht’ of een tik op de film. Melding ‘Tik op de film om de vaartocht te starten’ | ✅ na herladen: film gepauzeerd op 0:00 |
 | 45 | Alles vierkant | Alle ronde hoeken weg (panelen, knoppen, pop-ups, foto’s, kaartknoppen, CMS); de genummerde punten (S, 1, 1a …) blijven rond | ✅ |
 | 46 | `npm run build` | Zonder fouten | ✅ |
+
+## 7. Online test (Hostinger, 4 december 2026)
+
+Adres: <https://timely-khaki-rail-55.hostingersite.com>
+
+| # | Test | Verwacht | Resultaat |
+| --- | --- | --- | --- |
+| 47 | Startpagina | Laadt, titel ‘Ontmoet de Oudegracht – Het Utrechts Archief’ | ✅ 200, 0,09 s (HTML) |
+| 48 | `/cms` en `/cms/punt/1` direct openen | Geen 404 (`.htaccess` stuurt naar de Vue-app) | ✅ |
+| 49 | `http://` | Doorgestuurd naar `https://` | ✅ 301 |
+| 50 | Film en kaartdata | `video/mp4` en `application/geo+json` | ✅ |
+| 51 | `/.htaccess` openen | Niet zichtbaar | ✅ 403 |
+| 52 | Beveiligingsheaders | Alle vijf aanwezig | ✅ |
+| 53 | `/api/hua-beeld` met link van een andere website | Geweigerd met melding | ✅ 400 |
+| 54 | `/api/hua-beeld` met archieflink (test 20/41 opnieuw) | Foto-ID, catalogusnummer, beschrijving en maker | ✅ werkt online wel (lokaal gaf het archief 403) |
