@@ -253,7 +253,7 @@ function annuleren() {
           <CmsVideo ref="videoRef" :src="videoUrl" @tijd="huidigeTijd = $event" />
           <div class="cms-btn-row" style="margin-top: 0.6rem">
             <button type="button" class="cms-btn cms-btn--secondary cms-btn--klein" @click="zetOpBoot">
-              📍 Zet de stip op de plek van de boot ({{ mmss(huidigeTijd) }})
+              Zet de stip op de plek van de boot ({{ mmss(huidigeTijd) }})
             </button>
           </div>
         </div>
@@ -263,8 +263,8 @@ function annuleren() {
         De boot is hier op <strong>{{ mmss(berekend.tAankomst) }}</strong> in de film. De informatie verschijnt
         <strong>{{ berekend.voorloopGebruikt }} seconden</strong> eerder, vanaf <strong>{{ mmss(berekend.tVanaf) }}</strong>.
         <div class="cms-btn-row" style="margin-top: 0.5rem">
-          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tVanaf)">▶ Bekijk vanaf {{ mmss(berekend.tVanaf) }}</button>
-          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tAankomst)">▶ Bekijk aankomst ({{ mmss(berekend.tAankomst) }})</button>
+          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tVanaf)">Bekijk vanaf {{ mmss(berekend.tVanaf) }}</button>
+          <button type="button" class="cms-btn cms-btn--ghost cms-btn--klein" @click="bekijk(berekend.tAankomst)">Bekijk aankomst ({{ mmss(berekend.tAankomst) }})</button>
         </div>
       </div>
 
@@ -304,7 +304,7 @@ function annuleren() {
             <option v-for="g in GELUIDEN" :key="g.id" :value="g.id">{{ g.nl }}</option>
           </select>
         </div>
-        <button type="button" class="cms-btn cms-btn--ghost" style="align-self: flex-end" :disabled="punt.geluid === 'geen'" @click="testGeluid">▶ Laat horen</button>
+        <button type="button" class="cms-btn cms-btn--ghost" style="align-self: flex-end" :disabled="punt.geluid === 'geen'" @click="testGeluid">Laat horen</button>
       </div>
     </section>
 

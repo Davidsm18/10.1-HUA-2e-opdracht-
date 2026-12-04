@@ -219,12 +219,12 @@ function toets(e) {
       </button>
 
       <div v-if="sleep?.bewogen" class="film__sleep" aria-hidden="true">
-        <span>{{ sleep.delta >= 0 ? '⏩' : '⏪' }}</span>
+        <span v-if="sleep.delta >= 0"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z" /></svg></span><span v-else><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M21 5v14l-9-7zM12 5v14l-9-7z" /></svg></span>
         <strong>{{ mmss(speler.tijd) }}</strong>
       </div>
 
       <div v-if="speler.vaart" class="film__vaart" aria-hidden="true">
-        <span>{{ speler.vaart.vooruit ? '⏩' : '⏪' }}</span>
+        <span v-if="speler.vaart.vooruit"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M3 5v14l9-7zM12 5v14l9-7z" /></svg></span><span v-else><svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M21 5v14l-9-7zM12 5v14l-9-7z" /></svg></span>
       </div>
 
       <div v-if="speler.status === 'laden' || (speler.buffert && speler.speelt)" class="film__melding" role="status">

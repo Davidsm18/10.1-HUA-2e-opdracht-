@@ -142,7 +142,6 @@ useInactief(
 
     <div v-if="ui.wachtstand" class="wachtstand" aria-hidden="true">
       <div class="wachtstand__knop">
-        <span class="wachtstand__hand">👆</span>
         <span>
           <strong>{{ lang.t('attract.tik') }}</strong>
           <span lang="en">{{ lang.t('attract.tikEn') }}</span>

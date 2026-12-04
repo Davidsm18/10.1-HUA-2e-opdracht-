@@ -86,7 +86,7 @@ async function kopieer() {
         <span id="video-hulp" class="cms-hulp">Standaard: <code>/video/oudegracht-1929.mp4</code> (het bestand staat bij de website zelf).</span>
       </div>
       <div v-if="supabaseEnabled" class="cms-btn-row">
-        <button type="button" class="cms-btn cms-btn--ghost" @click="videoVeld.click()">🎞 Andere film uploaden…</button>
+        <button type="button" class="cms-btn cms-btn--ghost" @click="videoVeld.click()">Andere film uploaden…</button>
         <input ref="videoVeld" type="file" accept="video/mp4,video/webm,video/*" class="sr-only" tabindex="-1" aria-hidden="true" @change="uploadVideo" />
         <span v-if="uploadStatus" class="cms-hulp" role="status">{{ uploadStatus }}</span>
       </div>

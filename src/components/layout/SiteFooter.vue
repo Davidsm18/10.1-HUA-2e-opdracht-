@@ -96,7 +96,7 @@ function aanmelden() {
           <h2 class="footer-title">Contact</h2>
           <ul class="footer-contact-list">
             <li>
-              <span class="footer-contact-icon" aria-hidden="true">📞</span>
+              <span class="footer-contact-icon" aria-hidden="true"><svg class="footer-contact-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z" /></svg></span>
               <a href="tel:+31302866611" aria-label="Bel Het Utrechts Archief: (030) 286 66 11">(030) 286 66 11</a>
             </li>
             <li>
@@ -104,11 +104,11 @@ function aanmelden() {
               <a href="mailto:inlichtingen@hetutrechtsarchief.nl">inlichtingen@hetutrechtsarchief.nl</a>
             </li>
             <li>
-              <span class="footer-contact-icon" aria-hidden="true">✉️</span>
+              <span class="footer-contact-icon" aria-hidden="true"><svg class="footer-contact-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 5h18v14H3zm2 2v.5l7 4.5 7-4.5V7zm0 2.9V17h14V9.9l-7 4.5z" /></svg></span>
               <span>Postadres: Postbus 131, 3500 AC Utrecht</span>
             </li>
             <li>
-              <span class="footer-contact-icon" aria-hidden="true">💬</span>
+              <span class="footer-contact-icon" aria-hidden="true"><svg class="footer-contact-svg" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M4 4h16v12H8l-4 4zm2 2v9.2L7.2 14H18V6z" /></svg></span>
               <span>Chat: di t/m do 9.00 - 13.00 uur</span>
             </li>
           </ul>

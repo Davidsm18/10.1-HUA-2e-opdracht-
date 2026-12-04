@@ -137,7 +137,7 @@ async function kiesBestand(e) {
       <div class="cms-field">
         <span class="cms-label">Of een eigen foto uploaden</span>
         <div>
-          <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="bestandVeld.click()">📷 Foto kiezen…</button>
+          <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="bestandVeld.click()">Foto kiezen…</button>
           <input ref="bestandVeld" type="file" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true" @change="kiesBestand" />
         </div>
         <span class="cms-hulp">JPG, PNG of WebP. De foto wordt automatisch verkleind.</span>

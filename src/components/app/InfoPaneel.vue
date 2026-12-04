@@ -91,7 +91,7 @@ defineExpose({ terugNaarNu })
     @focusin="houdVast"
   >
     <button v-if="looptAchter" type="button" class="infopaneel__nu" @click.stop="terugNaarNu">
-      ▶ {{ lang.t('app.terugNaarNu') }}: {{ punt.code }} · {{ tekst(punt.titel, lang.current) }}
+      {{ lang.t('app.terugNaarNu') }}: {{ punt.code }} · {{ tekst(punt.titel, lang.current) }}
     </button>
     <Transition name="info" mode="out-in">
       <div v-if="getoond" :key="getoond.id" class="infopaneel__inhoud">

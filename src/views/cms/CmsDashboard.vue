@@ -188,11 +188,11 @@ async function importeer(e) {
         Download alle inhoud als bestand om een reservekopie te bewaren, of laad een eerder bewaard bestand weer in.
       </p>
       <div class="cms-btn-row">
-        <button type="button" class="cms-btn cms-btn--ghost" @click="exporteer">⬇ Download inhoud (JSON)</button>
-        <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="importVeld.click()">⬆ Inhoud inladen…</button>
+        <button type="button" class="cms-btn cms-btn--ghost" @click="exporteer">Download inhoud (JSON)</button>
+        <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="importVeld.click()">Inhoud inladen…</button>
         <input ref="importVeld" type="file" accept="application/json,.json" class="sr-only" tabindex="-1" aria-hidden="true" @change="importeer" />
         <template v-if="!herstelVragen">
-          <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="herstelVragen = true">↺ Standaardinhoud terugzetten</button>
+          <button type="button" class="cms-btn cms-btn--ghost" :disabled="bezig" @click="herstelVragen = true">Standaardinhoud terugzetten</button>
         </template>
         <div v-else class="cms-bevestig" role="alert">
           Alle wijzigingen gaan verloren. Doorgaan?
