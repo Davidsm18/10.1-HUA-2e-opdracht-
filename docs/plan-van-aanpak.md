@@ -51,7 +51,7 @@ nieuwe ogen naar de Oudegracht laten kijken.
 | 2 | 16–20 nov | Ontwerpen en starten | Schetsen/wireframes, **plan van aanpak**, **technisch ontwerp**, **offerte**, Git-repo, basis van de app |
 | 3 | 23–27 nov | Bouwen en testen | Film + kaart + routebalk + infopaneel, archiefbeelden, geluid, CMS; eerste tests |
 | 4 | 30 nov–4 dec | Afronden | Gebruikerstest, toegankelijkheid, CMS afmaken, online zetten, **testrapport**, **demonstratievideo**, presentatie voorbereiden |
-| 5 | ma 7 dec | Opleveren | **Eindpresentatie** bij HUA (10:00–12:00, auditorium), beoordeling, evaluatie en reflectie |
+| 5 | ma 7 dec – wo 9 dec | Opleveren | Inleveren (ma 7 dec); **presentatie** bij HUA op wo 9 dec als je geselecteerd wordt; beoordeling, evaluatie en reflectie |
 
 ### Takenbord
 

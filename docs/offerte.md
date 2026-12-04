@@ -54,7 +54,8 @@ ongeveer € 3–10 per maand (gedeelde webhosting) en € 0–25 per maand voor
 | Week van 9 november | Debriefing en vragen |
 | Week van 16 november | Ontwerp, plan van aanpak, technisch ontwerp |
 | Weken van 23 en 30 november | Bouwen, testen, CMS |
-| Maandag 7 december 2026 | Presentatie en oplevering bij Het Utrechts Archief |
+| Maandag 7 december 2026 | Oplevering |
+| Woensdag 9 december 2026 | Presentatie bij Het Utrechts Archief (als het ontwerp geselecteerd wordt) |
 
 ## Voorwaarden
 

@@ -15,7 +15,7 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 | 2 | 16–20 nov | Ontwerpen | Debriefing, plan van aanpak, technisch ontwerp, offerte (afgerond op 27 nov) | ✅ |
 | 3 | 23–27 nov | Bouwen | App (film, kaart, routebalk, infopaneel), archiefbeelden, geluid, CMS, eerste tests | ✅ |
 | 4 | 30 nov–4 dec | Testen en afronden | Gebruikerstest, verbeteringen, documenten afmaken, klaarzetten voor Hostinger | 🔶 |
-| 5 | ma 7 dec | Opleveren | Presentatie bij HUA (10:00–12:00, auditorium), demonstratievideo | ⏳ |
+| 5 | ma 7 dec – wo 9 dec | Opleveren | Inleveren (ma 7 dec); presentatie bij HUA op **wo 9 dec**, alleen als je geselecteerd wordt (datum aangepast) | ⏳ |
 
 ## Taken
 
@@ -45,8 +45,8 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 | 22 | Testen op iPad, Android en Windows | week 4 | | ⏳ |
 | 23 | Database (Supabase) koppelen | week 4 | | ⏳ optioneel |
 | 24 | **Demonstratievideo** opnemen (app + CMS), zie [demo-draaiboek.md](demo-draaiboek.md) | week 4 | | ⏳ |
-| 25 | Presentatie maken en oefenen | week 4 | | ⏳ |
-| 26 | Eindpresentatie bij HUA | ma 7 dec | | ⏳ |
+| 25 | Presentatie maken en oefenen (alleen als je geselecteerd wordt) | voor 9 dec | | ⏳ |
+| 26 | Presentatie bij HUA (alleen als je geselecteerd wordt) | wo 9 dec | | ⏳ |
 
 ## Nog te doen vóór maandag 7 december
 

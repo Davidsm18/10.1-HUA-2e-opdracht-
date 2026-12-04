@@ -10,7 +10,7 @@
 | **Contactpersoon** | Ellen Blom, educator |
 | **Opdrachtnemer** | Team **de DSM** (DavidSM, werkt alleen) – student Webdevelopment, Grafisch Lyceum Utrecht |
 | **Gesprek** | Woensdag 11 november 2026, 13:15, toelichting op school (vragen en antwoorden staan in de modulepagina) |
-| **Oplevering** | Maandag 7 december 2026, 10:00–12:00, presentatie voor een jury in het auditorium van HUA |
+| **Oplevering** | Maandag 7 december 2026. Presentatie bij HUA: **woensdag 9 december 2026**, alleen voor geselecteerde studenten (datum later aangepast; oorspronkelijk 7 december) |
 
 ## 2. Doel van het gesprek
 
@@ -84,7 +84,7 @@ toepassing bij deze film. De website (hetutrechtsarchief.nl) bepaalt de huisstij
 | Bouwen webapplicatie en CMS | team | week 2–4 |
 | Gebruikerstest met families / medestudenten | team | week 3–4 |
 | Vragen hieronder voorleggen | team → Ellen Blom | zo snel mogelijk |
-| Eindpresentatie + demonstratievideo | team | 7 december 2026 |
+| Demonstratievideo / presentatie (indien geselecteerd) | team | 7 / 9 december 2026 |
 
 ## 7. Afsluitende opmerkingen – onduidelijkheden en vragen voor Ellen
 
@@ -112,4 +112,4 @@ Bij het bestuderen van de opdracht en het bronmateriaal vielen ons deze punten o
 - Vragen 1–12 per mail voorleggen aan Ellen Blom en antwoorden verwerken in deze debriefing.
 - Tussentijds resultaat laten zien aan de docent en (indien mogelijk) aan Ellen.
 - Gebruikerstest uitvoeren met een paar ‘families’ (bijvoorbeeld klasgenoten met jongere broertjes/zusjes of ouders).
-- Eindpresentatie op 7 december 2026 voorbereiden, met demonstratievideo van app en CMS.
+- Demonstratievideo van website en CMS maken; presentatie voorbereiden voor woensdag 9 december 2026 als het ontwerp geselecteerd wordt.
