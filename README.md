@@ -41,7 +41,7 @@ een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van He
 | Logboek | [docs/logboek.md](docs/logboek.md) + de commits |
 | Testrapport | [docs/testrapport.md](docs/testrapport.md) |
 | Handleiding CMS | [docs/handleiding-cms.md](docs/handleiding-cms.md) |
-| Demonstratievideo | *volgt* (draaiboek: [docs/demo-draaiboek.md](docs/demo-draaiboek.md)) |
+| Demonstratie | [docs/demo/demo-ontmoet-de-oudegracht.gif](docs/demo/demo-ontmoet-de-oudegracht.gif) (website + CMS, zonder geluid; draaiboek: [docs/demo-draaiboek.md](docs/demo-draaiboek.md)) |
 
 ## Starten (op je eigen computer)
 

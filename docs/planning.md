@@ -44,7 +44,7 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 | 21 | Online zetten op Hostinger en online testen | week 4 | 4 dec | ✅ |
 | 22 | Testen op iPad, Android en Windows | week 4 | | ⏳ |
 | 23 | Database (Supabase) koppelen | week 4 | | ⏳ optioneel |
-| 24 | **Demonstratievideo** opnemen (app + CMS), zie [demo-draaiboek.md](demo-draaiboek.md) | week 4 | | ⏳ |
+| 24 | Demonstratie opnemen (website + CMS): [demo/demo-ontmoet-de-oudegracht.gif](demo/demo-ontmoet-de-oudegracht.gif) | week 4 | 4 dec | ✅ |
 | 25 | Presentatie maken en oefenen (alleen als je geselecteerd wordt) | voor 9 dec | | ⏳ |
 | 26 | Presentatie bij HUA (alleen als je geselecteerd wordt) | wo 9 dec | | ⏳ |
 
@@ -52,7 +52,7 @@ Wat er per dag gedaan is staat in het [logboek](logboek.md) en in de commits in 
 
 1. ~~Site online zetten~~ ✅ staat op <https://timely-khaki-rail-55.hostingersite.com>
 2. Nog testen op een telefoon/tablet; score op securityheaders.com en W3C-validator.
-3. Demonstratievideo opnemen (± 3 minuten, app én CMS).
+3. ~~Demonstratie opnemen~~ ✅ (GIF in `docs/demo/`)
 4. Presentatie maken en oefenen.
 
 ## Afwijkingen van de oorspronkelijke planning

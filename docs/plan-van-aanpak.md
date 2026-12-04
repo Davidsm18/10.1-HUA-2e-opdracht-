@@ -73,7 +73,7 @@ In plaats van een Trello-bord staat de planning met de status per taak in [plann
 - [ ] Testen op iPad, Android en Windows
 - [x] Gebruikerstest (Jan en Tom) + resultaten verwerken
 - [ ] Antwoorden van Ellen verwerken
-- [ ] Demonstratievideo opnemen
+- [x] Demonstratie opnemen (GIF, website + CMS)
 - [ ] Presentatie maken en oefenen
 
 ## 5. Taakverdeling
