@@ -26,4 +26,4 @@
 | vr 4 dec 2026 | Feedback van een vriend verwerkt: label ‘Stadhuis’ van de kaart, ‘app’ → ‘website’ in alle teksten, film start niet meer vanzelf (ook niet op het digibord), alles met vierkante hoeken (genummerde punten blijven rond) | Online zetten, demonstratievideo |
 | vr 4 dec 2026 | Emoji’s weggehaald uit de website en het CMS (footer-iconen en vooruit/terug-symbolen vervangen door eenvoudige SVG-iconen) | |
 | vr 4 dec 2026 | Website online gezet op Hostinger (https://timely-khaki-rail-55.hostingersite.com); online getest: alle pagina’s, https, headers, film en archieflinks werken | Demonstratievideo |
-| vr 4 dec 2026 | Demonstratie opgenomen (GIF zonder geluid): uitleg, NL/EN, film starten, varen naar punten, foto groot, kaart groot, colofon, CMS inloggen, verwijderen met bevestiging, punt bewerken (kaart en afbeeldingen) | |
+| vr 4 dec 2026 | Demonstratievideo opgenomen van de website en het CMS (2:55), verkleind naar 720p en toegevoegd in `docs/demo/` | Inleveren ma 7 dec |
