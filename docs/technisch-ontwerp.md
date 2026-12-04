@@ -174,7 +174,7 @@ sequenceDiagram
 
 ## 11. Hosting, onderhoud en uitbreiden
 
-- Hosting op Hostinger: `npm run build` maakt de map `dist/`, die wordt naar `public_html` geüpload (zie [hostinger-online-zetten.md](hostinger-online-zetten.md)).
+- Hosting op Hostinger: `npm run build` maakt de map `dist/`, die wordt naar `public_html` geüpload.
   `public/.htaccess` zorgt dat adressen als `/cms` werken, dwingt https af en zet de beveiligingsheaders. De app kan ook zonder aanpassingen op Vercel.
 - Inhoud wijzigen kan volledig in het CMS (punten, teksten, tijden, foto’s, geluid, film-adres, wachttijd). Reservekopie via *Download inhoud (JSON)*.
 - Langere film (tot de Bezembrug)? Route verlengen in `src/data/route.js`, ijkpunten en punten toevoegen in het CMS.

@@ -79,7 +79,7 @@
 | Laadtijd < 4 seconden | ⏳ meten na online zetten |
 | Klantdata / privacyverklaring / cookiemelding | ✅ app slaat geen persoonsgegevens op en gebruikt geen tracking-cookies (alleen taalvoorkeur in de browser) |
 | Testdata verwijderd | ✅ |
-| Gebruiker voor de klant aangemaakt | ⏳ bij koppelen Supabase (zie supabase-koppelen.md) |
+| Gebruiker voor de klant aangemaakt | ⏳ bij koppelen Supabase (`supabase/setup.sql`) |
 | Favicon | ✅ HUA-logo |
 | CMS-URL’s afgeschermd | ✅ alleen na inloggen; met Supabase alleen beheerders |
 | Rechten voor de klant in het CMS | ✅ via tabel `og_beheerders` (Row Level Security) |
@@ -89,7 +89,7 @@
 
 ## 4. Gebruikerstest
 
-**Wanneer:** week van 30 november – 4 december 2026. **Deelnemers:** Jan en Tom. **Hoe:** ze kregen de app te zien en
+**Wanneer:** week van 30 november – 4 december 2026. **Deelnemers:** Jan, Tom en Rody (de feedback van Rody staat in §6). **Hoe:** ze kregen de app te zien en
 mochten vrij rondklikken, met de opdrachten hieronder als leidraad, en gaven daarna hun mening.
 
 Opdrachten (zonder uitleg, hardop denken):
@@ -127,7 +127,9 @@ tablet of groot touchscreen.
 | 40 | PHP-versie `/api/hua-beeld` (voor Hostinger) | Zelfde antwoorden als de Node-versie; link van een andere website wordt geweigerd | ✅ (lokaal getest met PHP 8.5) |
 | 41 | Archieflink omzetten (test 20 opnieuw) | Foto en gegevens automatisch ingevuld | ❌ hetutrechtsarchief.nl geeft op dit moment foutcode 403 op automatische verzoeken (zowel Node- als PHP-versie). Het CMS toont dan de foutmelding van de server; foto’s toevoegen via **upload** blijft mogelijk. Bekijken na het online zetten. |
 
-## 6. Vijfde ronde (feedback van een vriend, 4 december 2026)
+## 6. Vijfde ronde (feedback van Rody, 4 december 2026)
+
+Rody heeft de website getest en gaf de volgende punten, die allemaal zijn verwerkt.
 
 | # | Feedback / test | Aanpassing | Resultaat |
 | --- | --- | --- | --- |

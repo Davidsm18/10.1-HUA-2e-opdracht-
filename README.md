@@ -41,7 +41,7 @@ een kijkvraag voor kinderen en oude foto's en tekeningen uit de beeldbank van He
 | Logboek | [docs/logboek.md](docs/logboek.md) + de commits |
 | Testrapport | [docs/testrapport.md](docs/testrapport.md) |
 | Handleiding CMS | [docs/handleiding-cms.md](docs/handleiding-cms.md) |
-| Demonstratievideo | [docs/demo/demonstratievideo.mp4](docs/demo/demonstratievideo.mp4) (website + CMS, 2:55; draaiboek: [docs/demo-draaiboek.md](docs/demo-draaiboek.md)) |
+| Demonstratievideo | [docs/demo/demonstratievideo.mp4](docs/demo/demonstratievideo.mp4) (website + CMS, 2:55) |
 
 ## Starten (op je eigen computer)
 
@@ -57,9 +57,9 @@ npm run build    # maakt de online-versie in de map dist/
 - Digibord (kioskmodus): <http://localhost:5173/?kiosk=1> (terug naar normaal: `?kiosk=0`)
 - CMS: <http://localhost:5173/cms>
   - Zonder database draait het CMS in **demo-modus** (inloggen met `admin@hua.nl` / `admin123`, wijzigingen alleen in je eigen browser).
-  - Met Supabase: zie [docs/supabase-koppelen.md](docs/supabase-koppelen.md).
+  - Met Supabase: vul `VITE_SUPABASE_URL` en `VITE_SUPABASE_ANON_KEY` in `.env.local` (zie `.env.example`) en voer `supabase/setup.sql` uit in het Supabase-dashboard.
 
-Online zetten op Hostinger: zie [docs/hostinger-online-zetten.md](docs/hostinger-online-zetten.md).
+Online zetten op Hostinger: `npm run build` en de inhoud van `dist/` uploaden naar `public_html`.
 
 De film staat in `public/video/oudegracht-1929.mp4` (fragment uit de collectie van Het Utrechts Archief, aangeleverd via de opdracht).
 
